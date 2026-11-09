@@ -54,7 +54,7 @@ export const equipment: Equipment[] = [
       "Charging": "Standard 120V overnight",
     },
     included: [
-      "Delivered fully charged (fuel included)",
+      "Delivered fully charged",
       "One heavy-duty outdoor-rated extension cord",
       "Laminated charging instruction card",
       "Return at 10% battery or above",
@@ -108,7 +108,7 @@ export const equipment: Equipment[] = [
       "Charging": "Standard 120V overnight",
     },
     included: [
-      "Delivered fully charged (fuel included)",
+      "Delivered fully charged",
       "One heavy-duty outdoor-rated extension cord",
       "Laminated charging instruction card",
       "Return at 10% battery or above",

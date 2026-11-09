@@ -37,7 +37,6 @@ Services:
 Benefits of Electric Equipment:
 - Zero emissions - work indoors or in sensitive areas
 - Significantly quieter than diesel equivalents
-- No fuel costs
 - Reduced maintenance
 - CARB/AQMD compliant
 

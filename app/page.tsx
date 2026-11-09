@@ -259,7 +259,7 @@ export default function HomePage() {
         headline="Zero-emission equipment. Ready now."
         subhead="Electric skid steers and excavators for construction equipment rentals across California. Fully charged. No diesel, no fumes, no noise."
         primaryCta={{ label: "Check Availability", href: "/quote" }}
-        badges={["Ready Now", "DVBE Certified", "Fuel Included"]}
+        badges={["Ready Now", "DVBE Certified"]}
         serviceArea="Serving Salinas, Monterey County, Lodi, and surrounding California markets."
         backgroundImage="/images/PXL_20260403_233921526.MP.jpg"
         microcopy={`Available now. Call ${COMPANY.phone} or message us to check current fleet availability.`}
@@ -496,8 +496,6 @@ export default function HomePage() {
                     </div>
                     <p className="mt-2 text-sm text-muted-foreground">
                       <span>${item.dailyRate}/day</span>
-                      <span className="mx-2" aria-hidden="true">·</span>
-                      <span className="text-foreground">Fuel Included</span>
                     </p>
                     <ul className="mt-5 border-t border-border">
                       {item.highlights.slice(0, 3).map((highlight) => (

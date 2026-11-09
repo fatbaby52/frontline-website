@@ -52,9 +52,6 @@ export default function Elise1200Page() {
                     size="lg"
                     className="[&_span]:text-white [&_span.text-muted-foreground]:text-white/60 [&_span.text-primary]:text-white"
                   />
-                  <span className="border border-white/20 bg-white/10 px-3 py-1 text-sm font-medium text-white/90">
-                    Fuel Included
-                  </span>
                 </div>
                 <p className="mt-2 text-sm text-white/50">
                   {machine.monthlyRate}/month. Weekly rates available
