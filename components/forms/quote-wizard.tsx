@@ -33,7 +33,7 @@ const equipmentOptions = [
   ...equipment.map((machine) => ({
     value: machine.slug === "elise-1200-cbl" ? "cbl-1200" : machine.slug,
     label: machine.name,
-    price: `${machine.monthlyRate}/month`,
+    price: `${machine.weeklyRate}/week`,
   })),
   { value: "drone-lidar", label: "Drone LiDAR Services", price: "" },
   { value: "not-sure", label: "Not sure - need guidance", price: "" },

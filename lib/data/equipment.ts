@@ -27,8 +27,8 @@ export const equipment: Equipment[] = [
     tagline: "Enclosed cab for operator comfort and all-weather work",
     bestFor: "Best for operators who need climate control and comfort on all-day jobs",
     dailyRate: 525,
-    weeklyRate: "Contact for rates",
-    monthlyRate: "$1,200",
+    weeklyRate: "$1,200",
+    monthlyRate: "Contact for rates",
     unitsAvailable: 2,
     image: "/images/elise-1200.jpg",
     galleryImages: [
@@ -83,8 +83,8 @@ export const equipment: Equipment[] = [
     tagline: "Open operator station for maximum visibility",
     bestFor: "Best for operators who need visibility and maneuverability on tight-access work",
     dailyRate: 450,
-    weeklyRate: "Contact for rates",
-    monthlyRate: "$1,200",
+    weeklyRate: "$1,200",
+    monthlyRate: "Contact for rates",
     unitsAvailable: 2,
     image: "/images/cbl-1200.jpg",
     galleryImages: [
@@ -137,8 +137,8 @@ export const equipment: Equipment[] = [
     tagline: "Zero emission excavator for compact jobsites",
     bestFor: "Best for digging, trenching, and utility work where emissions and noise matter",
     dailyRate: 450,
-    weeklyRate: "$1,000",
-    monthlyRate: "$1,200",
+    weeklyRate: "$1,200",
+    monthlyRate: "Contact for rates",
     unitsAvailable: 3,
     image: "/images/jcb-19c-1e.jpg",
     galleryImages: [
