@@ -20,19 +20,27 @@ import { SpecTable } from "@/components/equipment/spec-table";
 import { ImageGallery } from "@/components/equipment/image-gallery";
 import { CtaBand } from "@/components/sections/cta-band";
 import { getEquipmentBySlug } from "@/lib/data/equipment";
+import { equipmentJsonLd } from "@/lib/seo";
 
 const machine = getEquipmentBySlug("elise-1200")!;
 
 const applicationIcons = [Building2, Home, Hospital, Moon, Wind];
 
 export const metadata: Metadata = {
-  title: `${machine.name} - Electric Skid Steer Rental | Frontline EV Rentals`,
-  description: `Rent the ${machine.name} - ${machine.tagline}. $${machine.dailyRate}/day. DVBE certified. Free pickup Salinas & Lodi.`,
+  title: "Elise 1200 Cab Electric Skid Steer Rental",
+  description: `Rent the ${machine.name}: ${machine.tagline}. $${machine.dailyRate}/day. DVBE certified. Free pickup Salinas & Lodi.`,
+  alternates: {
+    canonical: "https://frontline.rentals/equipment/elise-1200",
+  },
 };
 
 export default function Elise1200Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(equipmentJsonLd(machine, "FirstGreen Elise 1200 Electric Skid Steer with Cab")) }}
+      />
       {/* Hero */}
       <section className="bg-primary py-16 lg:py-24">
         <Container>
@@ -63,7 +71,7 @@ export default function Elise1200Page() {
                   size="lg"
                   variant="lime"
                 >
-                  <Link href="/quote">Get a Quote for This Equipment</Link>
+                  <Link href="/quote?equipment=elise-1200">Get a Quote for This Equipment</Link>
                 </Button>
                 <Button
                   asChild
@@ -71,7 +79,7 @@ export default function Elise1200Page() {
                   size="lg"
                   className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
                 >
-                  <a href="tel:8312622847">Call (831) 262-2847</a>
+                  <a href="tel:+18312622847">Call (831) 262-2847</a>
                 </Button>
               </div>
             </div>
@@ -269,7 +277,7 @@ export default function Elise1200Page() {
         headline={`Ready to Rent the ${machine.name}?`}
         subhead="Get a quote in minutes. Same-week availability."
         ctaLabel="Request a Quote"
-        ctaHref="/quote"
+        ctaHref="/quote?equipment=elise-1200"
       />
     </>
   );

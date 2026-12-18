@@ -36,7 +36,7 @@ const equipmentOptions = [
     price: `${machine.weeklyRate}/week`,
   })),
   { value: "drone-lidar", label: "Drone LiDAR Services", price: "" },
-  { value: "not-sure", label: "Not sure - need guidance", price: "" },
+  { value: "not-sure", label: "Not sure, need guidance", price: "" },
 ];
 
 const projectTypes = [
@@ -101,6 +101,16 @@ export function QuoteWizard() {
   });
 
   const selectedEquipment = watch("equipment") || [];
+
+  // Preselect a machine when arriving from a machine page (/quote?equipment=slug)
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("equipment");
+    if (!slug) return;
+    const value = slug === "elise-1200-cbl" ? "cbl-1200" : slug;
+    if (equipmentOptions.some((option) => option.value === value)) {
+      setValue("equipment", [value]);
+    }
+  }, [setValue]);
 
   // Focus error summary when submit error occurs
   useEffect(() => {
@@ -243,7 +253,18 @@ export function QuoteWizard() {
         </ol>
       </nav>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+      <form
+        onSubmit={(event) => {
+          // Enter key or a stray submit before the last step moves forward instead of submitting
+          if (currentStep < 2) {
+            event.preventDefault();
+            void nextStep();
+            return;
+          }
+          void handleSubmit(onSubmit)(event);
+        }}
+        noValidate
+      >
         {/* Step 1: Equipment Selection */}
         {currentStep === 0 && (
           <fieldset>
@@ -599,12 +620,12 @@ export function QuoteWizard() {
           )}
 
           {currentStep < 2 ? (
-            <Button type="button" onClick={nextStep}>
+            <Button key="next" type="button" onClick={nextStep}>
               Next
               <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
             </Button>
           ) : (
-            <Button type="submit" disabled={isSubmitting}>
+            <Button key="submit" type="submit" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />

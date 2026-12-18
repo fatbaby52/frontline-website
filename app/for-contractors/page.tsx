@@ -15,7 +15,7 @@ import { certifications } from "@/lib/data/certifications";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "For Contractors | DVBE Certified Electric Equipment Rental",
+  title: "For Contractors: DVBE Electric Equipment",
   description:
     "DVBE certified electric equipment rental for California contractors. Support your participation goals with Frontline EV Rentals. CA ID #2048623.",
   alternates: {

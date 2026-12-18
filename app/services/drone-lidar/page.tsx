@@ -31,10 +31,12 @@ import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title:
-    "Aerial Documentation & Inspection Services | Drone LiDAR | Frontline EV Rentals",
+  title: "Drone LiDAR and Aerial Inspection",
   description:
     "Professional drone-based aerial services for construction, infrastructure, and environmental projects. FAA Part 107 certified. LiDAR mapping, site documentation, inspections. Serving all of California.",
+  alternates: {
+    canonical: "https://frontline.rentals/services/drone-lidar",
+  },
 };
 
 const services = [

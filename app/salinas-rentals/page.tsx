@@ -9,7 +9,7 @@ import { equipment } from "@/lib/data/equipment";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Electric Skid Steer Rental Salinas CA | Zero Emission Equipment",
+  title: "Electric Equipment Rental in Salinas, CA",
   description:
     "Electric skid steer rental in Salinas, California. Zero emission construction equipment for Monterey County contractors. DVBE certified. Free yard pickup.",
   keywords: [
@@ -23,7 +23,8 @@ export const metadata: Metadata = {
     canonical: "https://frontline.rentals/salinas-rentals",
   },
   openGraph: {
-    title: "Electric Skid Steer Rental Salinas CA | Frontline EV Rentals",
+    images: ["/images/og-frontline.jpg"],
+    title: "Electric Equipment Rental in Salinas, CA | Frontline EV Rentals",
     description:
       "Rent zero emission electric skid steers in Salinas with free yard pickup. DVBE certified for government contractors.",
     url: "https://frontline.rentals/salinas-rentals",
@@ -57,7 +58,7 @@ const jsonLd = {
   priceRange: "$450-$525/day",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Electric Skid Steer Rentals",
+    name: "Electric Equipment Rentals",
     itemListElement: [
       {
         "@type": "Offer",
@@ -73,6 +74,15 @@ const jsonLd = {
         itemOffered: {
           "@type": "Product",
           name: "FirstGreen Elise 1200 CBL Electric Skid Steer",
+        },
+        price: "450",
+        priceCurrency: "USD",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Product",
+          name: "JCB 19C-1E Electric Mini Excavator",
         },
         price: "450",
         priceCurrency: "USD",
@@ -133,7 +143,7 @@ export default function SalinasRentalsPage() {
               Free Yard Pickup in Salinas
             </div>
             <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
-              Electric Skid Steer Rental in Salinas, California
+              Electric Equipment Rental in Salinas, California
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-xl text-white/90">
               Zero emission construction equipment for Monterey County and Central Coast contractors. Quiet, powerful, and ready for compliance-driven jobs.

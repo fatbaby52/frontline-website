@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { certifications } from "@/lib/data/certifications";
 
 export const metadata: Metadata = {
-  title: "About Frontline EV Rentals | Zero Emission Equipment Rental California",
+  title: "About Our Electric Equipment Rentals",
   description:
     "Frontline EV Rentals provides zero emission construction equipment rentals for California contractors. DVBE certified. Serving Salinas, Lodi, and statewide.",
   alternates: {

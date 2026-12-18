@@ -5,9 +5,12 @@ import { Container } from "@/components/layout/container";
 import { ContactForm } from "@/components/forms/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Frontline EV Rentals",
+  title: "Contact Us in Salinas and Lodi",
   description:
     "Contact Frontline EV Rentals for zero emission construction equipment rentals, DVBE documentation, or project support. (831) 262-2847.",
+  alternates: {
+    canonical: "https://frontline.rentals/contact",
+  },
 };
 
 export default function ContactPage() {
@@ -42,7 +45,7 @@ export default function ContactPage() {
                     <div>
                       <p className="font-medium text-foreground">Phone</p>
                       <a
-                        href="tel:8312622847"
+                        href="tel:+18312622847"
                         className="text-sm text-muted-foreground hover:text-primary"
                       >
                         (831) 262-2847

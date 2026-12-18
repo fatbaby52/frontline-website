@@ -25,7 +25,7 @@ import { equipment } from "@/lib/data/equipment";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Zero Emission Construction Equipment Rentals California | Frontline EV Rentals",
+  title: "Electric Skid Steer & Excavator Rental, CA | Frontline EV Rentals",
   description:
     "Zero emission construction equipment rentals in California. Electric skid steers and excavators ready now. DVBE certified for public works and utility contractors.",
   keywords: [
@@ -354,7 +354,7 @@ export default function HomePage() {
       {/* Why Contractors Choose Frontline */}
       <section className="py-20 lg:py-24">
         <Container>
-          <p className="eyebrow section-rule">The advantage</p>
+          <div className="section-rule" aria-hidden="true" />
           <h2 className={`mt-3 max-w-2xl ${h2Class}`}>
             Why Contractors Choose Frontline
           </h2>
@@ -379,7 +379,7 @@ export default function HomePage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
             <div>
-              <p className="eyebrow section-rule">True cost of ownership</p>
+              <div className="section-rule" aria-hidden="true" />
               <h2 className={`mt-3 ${h2Class}`}>
                 Your Real Rental Cost Is Lower Than You Think
               </h2>
@@ -449,10 +449,10 @@ export default function HomePage() {
       <section className="py-20 lg:py-24">
         <Container>
           <div>
-            <p className="eyebrow section-rule">In fleet</p>
+            <div className="section-rule" aria-hidden="true" />
             <h2 className={`mt-3 ${h2Class}`}>Available Equipment</h2>
             <p className="mt-3 text-lg text-muted-foreground">
-              Electric skid steers in fleet and ready for pickup or delivery
+              Electric skid steers and mini excavators in fleet, ready for pickup or delivery
             </p>
             <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {equipment.map((item) => (
@@ -464,7 +464,7 @@ export default function HomePage() {
                     {item.image && (
                       <img
                         src={item.image}
-                        alt={`${item.name} electric skid steer available for rent in Salinas and Lodi California`}
+                        alt={`${item.name} ${item.type.toLowerCase()} for rent in Salinas and Lodi, California`}
                         className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     )}
@@ -510,7 +510,7 @@ export default function HomePage() {
                     </p>
                     <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
                       <Button asChild variant="lime" className="flex-1">
-                        <Link href="/quote">Check Availability</Link>
+                        <Link href={`/quote?equipment=${item.slug}`}>Check Availability</Link>
                       </Button>
                       <Button asChild variant="outline">
                         <Link href={`/equipment/${item.slug}`}>Details</Link>
@@ -597,7 +597,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24">
         <Container>
           <div>
-            <p className="eyebrow section-rule">The yard</p>
+            <div className="section-rule" aria-hidden="true" />
             <h2 className={`mt-3 ${h2Class}`}>Our Fleet Up Close</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">
               Real equipment, real photos. See the FirstGreen Elise 1200 electric skid steers in our fleet.
@@ -678,7 +678,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24">
         <Container>
           <div>
-            <p className="eyebrow section-rule">Customers</p>
+            <div className="section-rule" aria-hidden="true" />
             <h2 className={`mt-3 ${h2Class}`}>Who We Work With</h2>
             <ul className="mt-10 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
               {whoWeHelp.map((item) => (
@@ -696,7 +696,7 @@ export default function HomePage() {
       <section className="border-y border-border bg-concrete-2 py-20 lg:py-24">
         <Container>
           <div>
-            <p className="eyebrow section-rule">The difference</p>
+            <div className="section-rule" aria-hidden="true" />
             <h2 className={`mt-3 max-w-2xl ${h2Class}`}>
               Why Frontline Instead of a Generic Rental Yard?
             </h2>
@@ -720,7 +720,7 @@ export default function HomePage() {
       <section className="py-20 lg:py-24">
         <Container>
           <div>
-            <p className="eyebrow section-rule">Process</p>
+            <div className="section-rule" aria-hidden="true" />
             <h2 className={`mt-3 ${h2Class}`}>How It Works</h2>
             <ol className="mt-12 grid gap-10 sm:grid-cols-3">
               {[
@@ -761,7 +761,7 @@ export default function HomePage() {
       <section className="border-y border-border bg-paper py-20 lg:py-24">
         <Container>
           <div>
-            <p className="eyebrow section-rule">Coverage</p>
+            <div className="section-rule" aria-hidden="true" />
             <h2 className={`mt-3 ${h2Class}`}>Where We Serve</h2>
             <p className="mt-3 text-lg text-muted-foreground">
               Free pickup from Salinas or Lodi. Delivery available throughout California.
@@ -888,7 +888,7 @@ export default function HomePage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
             <div>
-              <p className="eyebrow section-rule">Answers</p>
+              <div className="section-rule" aria-hidden="true" />
               <h2 className={`mt-3 ${h2Class}`}>Common Questions</h2>
             </div>
             <div className="border-t border-foreground/15">

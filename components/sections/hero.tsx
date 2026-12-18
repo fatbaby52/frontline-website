@@ -97,7 +97,7 @@ export function Hero({
 
             <div className="border-2 border-ink bg-concrete-2">
               <div className="flex items-center justify-between gap-3 bg-ink px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-on-dark">
-                <span>Electric construction equipment</span>
+                <span>FirstGreen Elise 1200 CBL</span>
                 <span className="h-2.5 w-2.5 shrink-0 bg-lime" aria-hidden="true" />
               </div>
               <div className="relative aspect-[4/3] overflow-hidden">

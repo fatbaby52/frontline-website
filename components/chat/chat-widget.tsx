@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle, X, Send, Loader2, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,8 @@ export function ChatWidget() {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [leadError, setLeadError] = useState(false);
+  const pathname = usePathname();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -100,14 +103,16 @@ export function ChatWidget() {
       });
 
       if (!response.ok) throw new Error("Failed to submit");
+      setLeadError(false);
       setFormSubmitted(true);
       setShowForm(false);
     } catch {
-      // Still show success to user
-      setFormSubmitted(true);
-      setShowForm(false);
+      setLeadError(true);
     }
   };
+
+  // Keep the floating button off pages whose own form buttons sit in the same corner
+  if (pathname === "/quote" || pathname === "/contact") return null;
 
   return (
     <>
@@ -132,7 +137,7 @@ export function ChatWidget() {
       {/* Chat Panel */}
       <div
         className={cn(
-          "fixed bottom-24 right-6 z-50 w-[350px] overflow-hidden border border-border bg-paper shadow-[0_18px_48px_-20px_rgba(22,32,30,0.4)] transition-all duration-300 sm:w-[400px]",
+          "fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-[400px] overflow-hidden border border-border bg-paper shadow-[0_18px_48px_-20px_rgba(22,32,30,0.4)] transition-all duration-300",
           isOpen
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
@@ -143,9 +148,6 @@ export function ChatWidget() {
           <h3 className="font-heading font-semibold text-white">
             Frontline Assistant
           </h3>
-          <p className="text-sm text-white/70">
-            Ask about equipment, pricing, or services
-          </p>
         </div>
 
         {/* Messages */}
@@ -216,6 +218,7 @@ export function ChatWidget() {
                     <input
                       type="text"
                       placeholder="Your name"
+                      aria-label="Your name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full border border-border bg-paper px-3 py-2 text-sm outline-none focus:border-primary"
@@ -224,6 +227,7 @@ export function ChatWidget() {
                     <input
                       type="email"
                       placeholder="Email address"
+                      aria-label="Email address"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full border border-border bg-paper px-3 py-2 text-sm outline-none focus:border-primary"
@@ -232,6 +236,7 @@ export function ChatWidget() {
                     <input
                       type="tel"
                       placeholder="Phone (optional)"
+                      aria-label="Phone (optional)"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full border border-border bg-paper px-3 py-2 text-sm outline-none focus:border-primary"
@@ -251,6 +256,11 @@ export function ChatWidget() {
                         Skip
                       </button>
                     </div>
+                  {leadError && (
+                      <p role="alert" className="text-sm text-destructive">
+                        That did not go through. Please call (831) 262-2847.
+                      </p>
+                    )}
                   </form>
                 </div>
               )}
@@ -292,7 +302,7 @@ export function ChatWidget() {
           </div>
           <p className="mt-2 text-center text-xs text-muted-foreground">
             AI-powered • Call{" "}
-            <a href="tel:8312622847" className="text-primary hover:underline">
+            <a href="tel:+18312622847" className="text-primary hover:underline">
               (831) 262-2847
             </a>{" "}
             for immediate help

@@ -19,7 +19,7 @@ import { equipment } from "@/lib/data/equipment";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "DVBE Equipment Rental California | Certified Electric Equipment",
+  title: "DVBE Equipment Rental in California",
   description:
     "DVBE-certified electric equipment rental in California. Support your DVBE participation goals with zero emission skid steer rentals. CA Certification ID #2048623.",
   keywords: [
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     canonical: "https://frontline.rentals/dvbe-equipment-rental",
   },
   openGraph: {
+    images: ["/images/og-frontline.jpg"],
     title: "DVBE-Certified Electric Equipment Rental | California",
     description:
       "Support your DVBE participation goals. Zero emission electric skid steers from a certified DVBE business.",

@@ -5,9 +5,12 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { Container } from "@/components/layout/container";
 
 export const metadata: Metadata = {
-  title: "Project Support Services | Frontline EV Rentals",
+  title: "Project Support Services",
   description:
     "Equipment guidance and project coordination for California contractors. We help you choose the right electric equipment for your project.",
+  alternates: {
+    canonical: "https://frontline.rentals/services/project-management",
+  },
 };
 
 const services = [

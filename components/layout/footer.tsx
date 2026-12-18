@@ -13,6 +13,7 @@ const footerLinks = [
       { name: "All Equipment", href: "/equipment" },
       { name: "Elise 1200 (Cab)", href: "/equipment/elise-1200" },
       { name: "Elise 1200 CBL", href: "/equipment/elise-1200-cbl" },
+      { name: "JCB 19C-1E Excavator", href: "/equipment/jcb-19c-1e" },
     ],
   },
   {
@@ -113,7 +114,7 @@ export function Footer() {
                 DVBE Certified
               </span>
               <span className="text-xs text-on-dark/60">
-                CA #{COMPANY.certificationId} • CAGE {COMPANY.cageCode}
+                CA {COMPANY.certificationId} • CAGE {COMPANY.cageCode}
               </span>
               <a
                 href="https://www.veteranownedbusiness.com"

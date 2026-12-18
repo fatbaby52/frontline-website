@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Electric Skid Steer Rental Salinas CA | Frontline EV Rentals",
+  title: "Electric Skid Steer Rental in Salinas, CA",
   description:
     "Electric skid steer rental in Salinas, California. Zero-emission equipment for contractors, public works, and utility jobs. Delivery available.",
   keywords: [
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     canonical: "https://frontline.rentals/electric-skid-steer-salinas",
   },
   openGraph: {
+    images: ["/images/og-frontline.jpg"],
     title: "Electric Skid Steer Rental Salinas CA | Frontline EV Rentals",
     description:
       "Electric skid steer rental in Salinas, California. Zero-emission equipment for contractors, public works, and utility jobs.",
@@ -66,7 +67,7 @@ const jsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Product",
-          name: "Elise 1200 Electric Skid Steer",
+          name: "FirstGreen Elise 1200 Electric Skid Steer",
         },
         price: "525",
         priceCurrency: "USD",
@@ -75,7 +76,7 @@ const jsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Product",
-          name: "CBL 1000 Electric Skid Steer",
+          name: "FirstGreen Elise 1200 CBL Electric Skid Steer",
         },
         price: "450",
         priceCurrency: "USD",
@@ -198,10 +199,10 @@ export default function ElectricSkidSteerSalinasPage() {
               {/* Elise 1200 */}
               <div className="border border-border bg-card p-6">
                 <h3 className="font-heading text-xl font-semibold text-foreground">
-                  Elise 1200
+                  Elise 1200 (Cab)
                 </h3>
                 <p className="mt-2 text-muted-foreground">
-                  Full-size electric skid steer with strong lift capacity and all-day usability.
+                  Enclosed-cab electric skid steer with 1,200 kg rated capacity and all-day usability.
                 </p>
                 <p className="mt-4 text-lg font-semibold text-primary">
                   Starting at $525 per day
@@ -211,13 +212,13 @@ export default function ElectricSkidSteerSalinasPage() {
                 </Button>
               </div>
 
-              {/* CBL 1000 */}
+              {/* Elise 1200 CBL */}
               <div className="border border-border bg-card p-6">
                 <h3 className="font-heading text-xl font-semibold text-foreground">
-                  CBL 1000
+                  Elise 1200 CBL (Cabless)
                 </h3>
                 <p className="mt-2 text-muted-foreground">
-                  Compact, maneuverable, and ideal for tighter access work.
+                  Cabless, maneuverable, and ideal for tighter access work.
                 </p>
                 <p className="mt-4 text-lg font-semibold text-primary">
                   Starting at $450 per day

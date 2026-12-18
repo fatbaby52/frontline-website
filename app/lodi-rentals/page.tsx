@@ -9,7 +9,7 @@ import { equipment } from "@/lib/data/equipment";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Electric Skid Steer Rental Lodi CA | Zero Emission Equipment",
+  title: "Electric Equipment Rental in Lodi, CA",
   description:
     "Electric skid steer rental in Lodi, California. Zero emission construction equipment for San Joaquin County contractors. DVBE certified. Free yard pickup.",
   keywords: [
@@ -23,7 +23,8 @@ export const metadata: Metadata = {
     canonical: "https://frontline.rentals/lodi-rentals",
   },
   openGraph: {
-    title: "Electric Skid Steer Rental Lodi CA | Frontline EV Rentals",
+    images: ["/images/og-frontline.jpg"],
+    title: "Electric Equipment Rental in Lodi, CA | Frontline EV Rentals",
     description:
       "Rent zero emission electric skid steers in Lodi with free yard pickup. DVBE certified for government contractors.",
     url: "https://frontline.rentals/lodi-rentals",
@@ -57,7 +58,7 @@ const jsonLd = {
   priceRange: "$450-$525/day",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Electric Skid Steer Rentals",
+    name: "Electric Equipment Rentals",
     itemListElement: [
       {
         "@type": "Offer",
@@ -73,6 +74,15 @@ const jsonLd = {
         itemOffered: {
           "@type": "Product",
           name: "FirstGreen Elise 1200 CBL Electric Skid Steer",
+        },
+        price: "450",
+        priceCurrency: "USD",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Product",
+          name: "JCB 19C-1E Electric Mini Excavator",
         },
         price: "450",
         priceCurrency: "USD",
@@ -133,7 +143,7 @@ export default function LodiRentalsPage() {
               Free Yard Pickup in Lodi
             </div>
             <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
-              Electric Skid Steer Rental in Lodi, California
+              Electric Equipment Rental in Lodi, California
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-xl text-white/90">
               Zero emission construction equipment for San Joaquin County, Sacramento, and Central Valley contractors. Quiet, powerful, and ready for compliance-driven jobs.

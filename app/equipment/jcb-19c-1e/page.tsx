@@ -24,7 +24,7 @@ const machine = getEquipmentBySlug("jcb-19c-1e")!;
 const applicationIcons = [Building2, Home, Hospital, Moon, Wind];
 
 export const metadata: Metadata = {
-  title: "JCB 19C-1E Electric Mini Excavator Rental California",
+  title: "JCB 19C-1E Electric Mini Excavator Rental",
   description: `Rent the JCB 19C-1E electric mini excavator in California. Zero emissions, 67% quieter than diesel. $${machine.dailyRate}/day or ${machine.weeklyRate}/week. DVBE certified. Free pickup Salinas & Lodi.`,
   keywords: [
     "JCB 19C-1E rental",
@@ -115,7 +115,7 @@ export default function Jcb19c1ePage() {
                   size="lg"
                   variant="lime"
                 >
-                  <Link href="/quote">Get a Quote for This Equipment</Link>
+                  <Link href="/quote?equipment=jcb-19c-1e">Get a Quote for This Equipment</Link>
                 </Button>
                 <Button
                   asChild
@@ -123,7 +123,7 @@ export default function Jcb19c1ePage() {
                   size="lg"
                   className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
                 >
-                  <a href="tel:8312622847">Call (831) 262-2847</a>
+                  <a href="tel:+18312622847">Call (831) 262-2847</a>
                 </Button>
               </div>
             </div>
@@ -300,7 +300,7 @@ export default function Jcb19c1ePage() {
         headline={`Ready to Rent the ${machine.name}?`}
         subhead="Get a quote in minutes. Same-week availability."
         ctaLabel="Request a Quote"
-        ctaHref="/quote"
+        ctaHref="/quote?equipment=jcb-19c-1e"
       />
     </>
   );

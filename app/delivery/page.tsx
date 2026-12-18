@@ -16,7 +16,7 @@ import { equipment } from "@/lib/data/equipment";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Electric Equipment Delivery California | 48-Hour Statewide Delivery",
+  title: "Electric Equipment Delivery in California",
   description:
     "Electric skid steer delivery anywhere in California within 48 hours. Free pickup from Salinas or Lodi. Statewide delivery for construction equipment.",
   keywords: [
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     canonical: "https://frontline.rentals/delivery",
   },
   openGraph: {
+    images: ["/images/og-frontline.jpg"],
     title: "48-Hour Statewide Delivery | Frontline EV Rentals",
     description:
       "Electric skid steer delivery anywhere in California within 48 hours.",
@@ -367,7 +368,7 @@ export default function DeliveryPage() {
         ctaLabel="Get Delivery Quote"
         ctaHref="/quote"
         secondaryCtaLabel="Call Us"
-        secondaryCtaHref="tel:8312622847"
+        secondaryCtaHref="tel:+18312622847"
       />
     </>
   );

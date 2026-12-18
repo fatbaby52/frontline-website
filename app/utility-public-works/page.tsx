@@ -20,7 +20,7 @@ import { equipment } from "@/lib/data/equipment";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Electric Equipment for Utility and Public Works | Zero Emission Rentals",
+  title: "Utility and Public Works Equipment Rental",
   description:
     "Electric equipment rentals for utility, public works, and compliance-driven jobs in California. Zero emission skid steers for PG&E, municipal, and urban work.",
   keywords: [
@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     canonical: "https://frontline.rentals/utility-public-works",
   },
   openGraph: {
+    images: ["/images/og-frontline.jpg"],
     title: "Electric Equipment for Utility and Public Works | Frontline EV Rentals",
     description:
       "Zero emission electric skid steers for PG&E, municipal, and compliance-driven work in California.",

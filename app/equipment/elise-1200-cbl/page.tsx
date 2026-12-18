@@ -20,13 +20,14 @@ import { SpecTable } from "@/components/equipment/spec-table";
 import { ImageGallery } from "@/components/equipment/image-gallery";
 import { CtaBand } from "@/components/sections/cta-band";
 import { getEquipmentBySlug } from "@/lib/data/equipment";
+import { equipmentJsonLd } from "@/lib/seo";
 
 const machine = getEquipmentBySlug("elise-1200-cbl")!;
 
 const applicationIcons = [Building2, Warehouse, GraduationCap, Hospital, Home];
 
 export const metadata: Metadata = {
-  title: "FirstGreen Elise 1200 CBL Electric Skid Steer Rental California",
+  title: "Elise 1200 CBL Electric Skid Steer Rental",
   description:
     "Rent the FirstGreen Elise 1200 CBL cabless electric skid steer. $450/day. Zero emissions, low noise. Free pickup Salinas or Lodi. DVBE certified.",
   alternates: {
@@ -37,6 +38,10 @@ export const metadata: Metadata = {
 export default function Elise1200CBLPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(equipmentJsonLd(machine, "FirstGreen Elise 1200 CBL Cabless Electric Skid Steer")) }}
+      />
       {/* Hero */}
       <section className="bg-primary py-16 lg:py-24">
         <Container>
@@ -67,7 +72,7 @@ export default function Elise1200CBLPage() {
                   size="lg"
                   variant="lime"
                 >
-                  <Link href="/quote">Check Availability</Link>
+                  <Link href="/quote?equipment=elise-1200-cbl">Check Availability</Link>
                 </Button>
                 <Button
                   asChild
@@ -75,7 +80,7 @@ export default function Elise1200CBLPage() {
                   size="lg"
                   className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
                 >
-                  <a href="tel:8312622847">Call (831) 262-2847</a>
+                  <a href="tel:+18312622847">Call (831) 262-2847</a>
                 </Button>
               </div>
             </div>
@@ -272,7 +277,7 @@ export default function Elise1200CBLPage() {
         headline="Ready to Rent the Elise 1200 CBL?"
         subhead="Check availability and get a quote."
         ctaLabel="Check Availability"
-        ctaHref="/quote"
+        ctaHref="/quote?equipment=elise-1200-cbl"
       />
     </>
   );
