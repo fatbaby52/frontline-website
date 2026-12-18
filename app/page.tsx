@@ -167,31 +167,13 @@ const valueProps = [
   },
 ];
 
-const whyFrontline = [
-  "Electric-focused fleet, not a side category",
-  "Zero-emission equipment ready for compliance-driven jobs",
-  "DVBE-certified business",
-  "Practical service from Salinas and Lodi",
-  "Better fit for utility, public works, and urban job sites",
-  "Straightforward help choosing the right machine",
-];
-
-const commonRentalNeeds = [
-  "Tight-access work",
-  "Low-noise job sites",
-  "Emissions-sensitive locations",
-  "Utility and public works support",
-  "Vegetation management and site cleanup",
-  "Indoor or enclosed-space applications",
-];
-
-const builtForRealJobs = [
-  "Utility and vegetation management work",
-  "Public works projects",
-  "Urban and low-noise job sites",
-  "School, campus, and hospital environments",
+const jobFits = [
+  "Tight-access, indoor, and enclosed spaces",
+  "Schools, campuses, and hospitals",
   "Jobs with emissions restrictions",
-  "Contractors looking for cleaner equipment options",
+  "Utility and public works projects",
+  "Vegetation management and site cleanup",
+  "Urban work near homes and businesses",
 ];
 
 const whoWeHelp = [
@@ -344,64 +326,6 @@ export default function HomePage() {
             <p className="mt-6 text-sm text-muted-foreground">
               Free yard pickup in Salinas or Lodi with proof of insurance. Delivery quoted by distance.
             </p>
-          </div>
-        </Container>
-      </section>
-
-      {/* Need a Machine Today? + How to rent quickly */}
-      <section className="border-y border-border bg-paper py-16 lg:py-20">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <div>
-              <h2 className={h2Class}>Need a machine today?</h2>
-              <p className="mt-4 text-muted-foreground">
-                If you need an electric skid steer quickly, contact us now to check availability. Our fleet is charged, tested, and ready for work.
-              </p>
-              <ul className="mt-6 grid gap-x-8 gap-y-3 text-sm text-foreground sm:grid-cols-2">
-                {[
-                  "Real machines in fleet",
-                  "Pickup or delivery options",
-                  "Fast response on availability",
-                  "Salinas and Lodi service points",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:border-l lg:border-border lg:pl-16">
-              <h3 className="font-heading text-xl font-semibold text-foreground">
-                How to rent quickly
-              </h3>
-              <p className="mt-3 text-muted-foreground">
-                Tell us your job location, the dates you need the machine, and whether you want cab or cabless.
-              </p>
-              <p className="mt-2 text-muted-foreground">
-                We will confirm availability and get you a quote right away.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Button asChild>
-                  <a href={COMPANY.phoneHref}>
-                    <Phone className="h-4 w-4" />
-                    Call {COMPANY.phone}
-                  </a>
-                </Button>
-                <Button asChild variant="outline">
-                  <a href={COMPANY.smsHref}>
-                    <MessageSquare className="h-4 w-4" />
-                    Text us
-                  </a>
-                </Button>
-                <Link
-                  href="/quote"
-                  className="px-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
-                >
-                  Request a quote online
-                </Link>
-              </div>
-            </div>
           </div>
         </Container>
       </section>
@@ -613,35 +537,16 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Common rental needs + Built for real jobs */}
+      {/* Jobs and customers */}
       <section className="border-y border-border bg-paper py-20 lg:py-24">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
+          <div className="section-rule" aria-hidden="true" />
+          <h2 className={`mt-3 ${h2Class}`}>Where electric machines fit</h2>
+          <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-16">
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-                Common rental needs
-              </h2>
-              <p className="mt-3 text-muted-foreground">
-                Electric skid steers are a practical fit for these job types
-              </p>
-              <ul className="mt-6 border-t border-border text-sm text-foreground">
-                {commonRentalNeeds.map((need) => (
-                  <li key={need} className="flex items-center gap-3 border-b border-border py-3.5">
-                    <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    {need}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-                Built for real jobs
-              </h2>
-              <p className="mt-3 text-muted-foreground">
-                Our fleet is ready for practical field use, including:
-              </p>
-              <ul className="mt-6 border-t border-border text-sm text-foreground">
-                {builtForRealJobs.map((job) => (
+              <h3 className="font-heading text-xl font-semibold text-foreground">Jobs</h3>
+              <ul className="mt-5 border-t border-border text-foreground">
+                {jobFits.map((job) => (
                   <li key={job} className="flex items-center gap-3 border-b border-border py-3.5">
                     <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                     {job}
@@ -649,51 +554,23 @@ export default function HomePage() {
                 ))}
               </ul>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Who We Work With */}
-      <section className="py-20 lg:py-24">
-        <Container>
-          <div>
-            <div className="section-rule" aria-hidden="true" />
-            <h2 className={`mt-3 ${h2Class}`}>Who we work with</h2>
-            <ul className="mt-10 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-              {whoWeHelp.map((item) => (
-                <li key={item.text} className="flex items-start gap-3 text-foreground">
-                  <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                  {item.text}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </section>
-
-      {/* Why Frontline instead of a general rental yard? */}
-      <section className="border-y border-border bg-concrete-2 py-20 lg:py-24">
-        <Container>
-          <div>
-            <div className="section-rule" aria-hidden="true" />
-            <h2 className={`mt-3 max-w-2xl ${h2Class}`}>
-              Why Frontline instead of a general rental yard?
-            </h2>
-            <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {whyFrontline.map((item) => (
-                <li key={item} className="border-t-2 border-lime pt-5">
-                  <p className="font-heading text-xl font-medium leading-snug text-foreground">
-                    {item}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h3 className="font-heading text-xl font-semibold text-foreground">Who rents from us</h3>
+              <ul className="mt-5 border-t border-border text-foreground">
+                {whoWeHelp.map((item) => (
+                  <li key={item.text} className="flex items-center gap-3 border-b border-border py-3.5">
+                    <item.icon className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Container>
       </section>
 
       {/* How It Works */}
-      <section className="py-20 lg:py-24">
+      <section className="bg-concrete-2 py-20 lg:py-24">
         <Container>
           <div>
             <div className="section-rule" aria-hidden="true" />
@@ -716,11 +593,12 @@ export default function HomePage() {
                   body: "Pick up from Salinas or Lodi, or we can arrange delivery to your site.",
                 },
               ].map((item) => (
-                <li key={item.step} className="border-t border-border pt-5">
-                  <span className="font-heading text-sm font-medium text-primary">
-                    Step {item.step}
+                <li key={item.step} className="border-t-2 border-ink pt-5">
+                  <span className="step-number" aria-hidden="true">
+                    {item.step}
                   </span>
-                  <h3 className="mt-2 font-heading text-xl font-semibold text-foreground">
+                  <h3 className="mt-4 font-heading text-xl font-semibold text-foreground">
+                    <span className="sr-only">Step {item.step}: </span>
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -729,6 +607,23 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+            <div className="mt-12 flex flex-wrap items-center gap-3">
+              <Button asChild>
+                <a href={COMPANY.phoneHref}>
+                  <Phone className="h-4 w-4" />
+                  Call {COMPANY.phone}
+                </a>
+              </Button>
+              <Button asChild variant="outline">
+                <a href={COMPANY.smsHref}>
+                  <MessageSquare className="h-4 w-4" />
+                  Text us
+                </a>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/quote">Request a quote online</Link>
+              </Button>
+            </div>
           </div>
         </Container>
       </section>
