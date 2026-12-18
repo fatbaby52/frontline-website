@@ -377,7 +377,7 @@ export default function DVBEEquipmentRentalPage() {
                     </span>
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {item.unitsAvailable} units available
+                    {item.unitsAvailable} in fleet
                   </p>
                   <Button asChild className="mt-4 w-full">
                     <Link href={`/equipment/${item.slug}`}>View Details</Link>

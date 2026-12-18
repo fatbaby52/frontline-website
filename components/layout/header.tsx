@@ -35,8 +35,15 @@ export function Header() {
         setLocationsOpen(false);
       }
     };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLocationsOpen(false);
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   useEffect(() => {
@@ -157,6 +164,9 @@ export function Header() {
             {/* Locations Dropdown */}
             <div ref={locationsRef} className="relative">
               <button
+                type="button"
+                aria-expanded={locationsOpen}
+                aria-haspopup="true"
                 onClick={() => setLocationsOpen(!locationsOpen)}
                 className={`flex items-center gap-1 py-1.5 text-sm font-medium transition-colors duration-200 ${
                   isLocationActive

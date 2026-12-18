@@ -256,8 +256,8 @@ export default function HomePage() {
 
       {/* Hero */}
       <Hero
-        headline="Zero-emission equipment. Ready now."
-        subhead="Electric skid steers and excavators for construction equipment rentals across California. Fully charged. No diesel, no fumes, no noise."
+        headline="Electric skid steers and excavators. Ready now."
+        subhead="Zero-emission rentals across California, from $450 a day or $1,200 a week. Fully charged. No diesel, no fumes, low noise."
         primaryCta={{ label: "Check Availability", href: "/quote" }}
         badges={["Ready Now", "DVBE Certified"]}
         serviceArea="Serving Salinas, Monterey County, Lodi, and surrounding California markets."
@@ -289,6 +289,85 @@ export default function HomePage() {
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               Frontline works with contractors and project teams as a DVBE-certified partner, providing electric equipment and other real project services for California public work.
             </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Available Equipment */}
+      <section className="py-20 lg:py-24">
+        <Container>
+          <div>
+            <div className="section-rule" aria-hidden="true" />
+            <h2 className={`mt-3 ${h2Class}`}>Available Equipment</h2>
+            <p className="mt-3 text-lg text-muted-foreground">
+              Electric skid steers and mini excavators in fleet, ready for pickup or delivery
+            </p>
+            <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {equipment.map((item) => (
+                <article
+                  key={item.slug}
+                  className="fleet-sheet group flex flex-col bg-paper"
+                >
+                  <div className="relative aspect-[16/11] overflow-hidden border-b border-border bg-white pt-10">
+                    {item.image && (
+                      <img
+                        src={item.image}
+                        alt={`${item.name} ${item.type.toLowerCase()} for rent in Salinas and Lodi, California`}
+                        className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    )}
+                    <div className="absolute inset-x-0 top-0 flex justify-between border-b-2 border-ink bg-ink px-4 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-on-dark">
+                      <span className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 bg-lime" aria-hidden="true" />
+                        Ready Now
+                      </span>
+                      <span className="text-on-dark/80">
+                        {item.unitsAvailable} in fleet
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 lg:p-6">
+                    <p className="text-xs font-bold uppercase tracking-[0.1em] text-lime-dark">{item.type}</p>
+                    <h3 className="mt-2 font-heading text-2xl font-bold text-foreground">
+                      {item.name}
+                    </h3>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      {item.tagline}
+                    </p>
+                    <p className="mt-2 text-sm font-medium text-foreground">
+                      {item.bestFor}
+                    </p>
+                    <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border pt-5">
+                      <span className="text-xs text-muted-foreground">For a limited time:</span>
+                      <span className="font-heading text-3xl font-semibold leading-none text-foreground">{item.weeklyRate}</span>
+                      <span className="text-sm text-muted-foreground">/week</span>
+                    </div>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      <span>${item.dailyRate}/day</span>
+                    </p>
+                    <ul className="mt-5 border-t border-border">
+                      {item.highlights.slice(0, 3).map((highlight) => (
+                        <li key={highlight} className="flex items-start gap-2.5 border-b border-border py-2.5 text-sm text-foreground">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-5 text-xs text-muted-foreground">
+                      Free pickup from Salinas or Lodi. Delivery available statewide.
+                    </p>
+                    <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
+                      <Button asChild variant="lime" className="flex-1">
+                        <Link href={`/quote?equipment=${item.slug}`}>Check Availability</Link>
+                      </Button>
+                      <Button asChild variant="outline">
+                        <Link href={`/equipment/${item.slug}`}>Details</Link>
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
@@ -440,85 +519,6 @@ export default function HomePage() {
               <p className="mt-3 font-heading text-2xl font-semibold text-foreground">
                 That&apos;s roughly $310 to $400 back in your pocket, every week.
               </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Available Equipment */}
-      <section className="py-20 lg:py-24">
-        <Container>
-          <div>
-            <div className="section-rule" aria-hidden="true" />
-            <h2 className={`mt-3 ${h2Class}`}>Available Equipment</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Electric skid steers and mini excavators in fleet, ready for pickup or delivery
-            </p>
-            <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {equipment.map((item) => (
-                <article
-                  key={item.slug}
-                  className="fleet-sheet group flex flex-col bg-paper"
-                >
-                  <div className="relative aspect-[16/11] overflow-hidden border-b border-border bg-white pt-10">
-                    {item.image && (
-                      <img
-                        src={item.image}
-                        alt={`${item.name} ${item.type.toLowerCase()} for rent in Salinas and Lodi, California`}
-                        className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    )}
-                    <div className="absolute inset-x-0 top-0 flex justify-between border-b-2 border-ink bg-ink px-4 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-on-dark">
-                      <span className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 bg-lime" aria-hidden="true" />
-                        Ready Now
-                      </span>
-                      <span className="text-on-dark/80">
-                        {item.unitsAvailable} Available
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5 lg:p-6">
-                    <p className="text-xs font-bold uppercase tracking-[0.1em] text-lime-dark">{item.type}</p>
-                    <h3 className="mt-2 font-heading text-2xl font-bold text-foreground">
-                      {item.name}
-                    </h3>
-                    <p className="mt-3 text-sm text-muted-foreground">
-                      {item.tagline}
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-foreground">
-                      {item.bestFor}
-                    </p>
-                    <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border pt-5">
-                      <span className="text-xs text-muted-foreground">For a limited time:</span>
-                      <span className="font-heading text-3xl font-semibold leading-none text-foreground">{item.weeklyRate}</span>
-                      <span className="text-sm text-muted-foreground">/week</span>
-                    </div>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      <span>${item.dailyRate}/day</span>
-                    </p>
-                    <ul className="mt-5 border-t border-border">
-                      {item.highlights.slice(0, 3).map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2.5 border-b border-border py-2.5 text-sm text-foreground">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-5 text-xs text-muted-foreground">
-                      Free pickup from Salinas or Lodi. Delivery available statewide.
-                    </p>
-                    <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
-                      <Button asChild variant="lime" className="flex-1">
-                        <Link href={`/quote?equipment=${item.slug}`}>Check Availability</Link>
-                      </Button>
-                      <Button asChild variant="outline">
-                        <Link href={`/equipment/${item.slug}`}>Details</Link>
-                      </Button>
-                    </div>
-                  </div>
-                </article>
-              ))}
             </div>
           </div>
         </Container>

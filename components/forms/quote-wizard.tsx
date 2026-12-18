@@ -12,8 +12,8 @@ import { Textarea } from "@/components/ui/textarea";
 
 const quoteSchema = z.object({
   equipment: z.array(z.string()).min(1, "Select at least one option"),
-  projectType: z.string().min(1, "Select a project type"),
-  projectLocation: z.string().min(1, "Enter a project location"),
+  projectType: z.string().optional(),
+  projectLocation: z.string().optional(),
   zipCode: z.string().min(5, "Enter a valid zip code"),
   startDate: z.string().min(1, "Select a start date"),
   duration: z.string().min(1, "Select a duration"),
@@ -132,8 +132,6 @@ export function QuoteWizard() {
     if (currentStep === 0) fieldsToValidate = ["equipment"];
     if (currentStep === 1)
       fieldsToValidate = [
-        "projectType",
-        "projectLocation",
         "zipCode",
         "startDate",
         "duration",
@@ -154,8 +152,8 @@ export function QuoteWizard() {
       const formDataToSend = new URLSearchParams();
       formDataToSend.append("form-name", "quote-request");
       formDataToSend.append("equipment", data.equipment.join(", "));
-      formDataToSend.append("projectType", data.projectType);
-      formDataToSend.append("projectLocation", data.projectLocation);
+      formDataToSend.append("projectType", data.projectType || "");
+      formDataToSend.append("projectLocation", data.projectLocation || "");
       formDataToSend.append("zipCode", data.zipCode);
       formDataToSend.append("startDate", data.startDate);
       formDataToSend.append("duration", data.duration);
@@ -333,7 +331,7 @@ export function QuoteWizard() {
             <div className="space-y-4">
               <div>
                 <label htmlFor={`${formId}-projectType`} className="mb-1.5 block text-sm font-medium text-foreground">
-                  Project Type <span className="text-destructive">*</span>
+                  Project Type
                 </label>
                 <select
                   id={`${formId}-projectType`}
@@ -359,7 +357,7 @@ export function QuoteWizard() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor={`${formId}-projectLocation`} className="mb-1.5 block text-sm font-medium text-foreground">
-                    Project Location <span className="text-destructive">*</span>
+                    Project Location
                   </label>
                   <Input
                     id={`${formId}-projectLocation`}
