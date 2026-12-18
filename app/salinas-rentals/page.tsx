@@ -121,7 +121,7 @@ const whyElectricSalinas = [
   {
     icon: Truck,
     title: "Free Local Pickup",
-    text: "Pick up from our Salinas yard at no extra cost. Delivery available throughout the Central Coast.",
+    text: "Pick up from our Salinas yard at no charge with proof of insurance. The address is sent with your confirmed reservation. Delivery available throughout the Central Coast.",
   },
 ];
 

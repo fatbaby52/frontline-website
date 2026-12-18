@@ -14,7 +14,7 @@ export function RateBoard() {
               Today&apos;s rates
             </h2>
             <p className="text-sm text-on-dark/70">
-              Pickup in Salinas or Lodi. Delivery quoted by distance.
+              Free yard pickup in Salinas or Lodi with proof of insurance. Delivery quoted by distance.
             </p>
           </div>
 
@@ -23,7 +23,7 @@ export function RateBoard() {
               <tr className="text-sm text-on-dark/60">
                 <th scope="col" className="py-3 pr-4 font-medium">Machine</th>
                 <th scope="col" className="py-3 pr-4 text-right font-medium">Day</th>
-                <th scope="col" className="py-3 pr-4 text-right font-medium">Week</th>
+                <th scope="col" className="py-3 pr-4 text-right font-medium">Week, limited time</th>
                 <th scope="col" className="hidden py-3 pr-4 text-right font-medium sm:table-cell">In fleet</th>
                 <th scope="col" className="hidden py-3 sm:table-cell"><span className="sr-only">Quote</span></th>
               </tr>

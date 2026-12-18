@@ -27,9 +27,9 @@ const machine = getEquipmentBySlug("elise-1200-cbl")!;
 const applicationIcons = [Building2, Warehouse, GraduationCap, Hospital, Home];
 
 export const metadata: Metadata = {
-  title: "Elise 1200 CBL Electric Skid Steer Rental",
+  title: "Elise 1200 CBL Remote-Control Skid Steer Rental",
   description:
-    "Rent the FirstGreen Elise 1200 CBL cabless electric skid steer. $450/day. Zero emissions, low noise. Free pickup Salinas or Lodi. DVBE certified.",
+    "Rent the FirstGreen Elise 1200 CBL, a cabless electric skid steer run by wireless remote. $450/day. Zero emissions, low noise. Free yard pickup in Salinas or Lodi. DVBE certified.",
   alternates: {
     canonical: "https://frontline.rentals/equipment/elise-1200-cbl",
   },
@@ -40,7 +40,7 @@ export default function Elise1200CBLPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(equipmentJsonLd(machine, "FirstGreen Elise 1200 CBL Cabless Electric Skid Steer")) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(equipmentJsonLd(machine, "FirstGreen Elise 1200 CBL Remote-Controlled Electric Skid Steer")) }}
       />
       {/* Hero */}
       <section className="bg-primary py-16 lg:py-24">
@@ -120,7 +120,7 @@ export default function Elise1200CBLPage() {
             Specifications
           </h2>
           <div className="mx-auto max-w-2xl">
-            <SpecTable specifications={machine.specifications} />
+            <SpecTable specifications={machine.specifications} sources={machine.specSources} />
           </div>
         </Container>
       </section>

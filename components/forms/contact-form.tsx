@@ -96,7 +96,7 @@ export function ContactForm() {
           Message Sent
         </h3>
         <p className="mt-2 text-sm text-muted-foreground">
-          We&apos;ll get back to you within 1 business day.
+          We&apos;ll get back to you within 2 hours during business hours (Monday to Friday, 9 to 5).
         </p>
       </div>
     );

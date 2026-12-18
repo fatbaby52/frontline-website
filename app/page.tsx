@@ -84,14 +84,14 @@ const jsonLd = {
         {
           "@type": "EducationalOccupationalCredential",
           credentialCategory: "certification",
-          name: "California Certified Small Business",
-          description: "California Department of General Services Small Business (SB) certification",
+          name: "California Certified Small Business (Micro)",
+          description: "California Department of General Services Small Business (SB-Micro) certification",
         },
         {
           "@type": "EducationalOccupationalCredential",
           credentialCategory: "certification",
-          name: "SDVOSB (Self-Certified)",
-          description: "Service-Disabled Veteran-Owned Small Business, self-certified on SAM.gov",
+          name: "SDVOSB (Self-Reported)",
+          description: "Service-Disabled Veteran-Owned Small Business, self-reported on SAM.gov",
         },
       ],
     },
@@ -113,7 +113,7 @@ const jsonLd = {
       "@type": "Product",
       name: "FirstGreen Elise 1200 CBL Electric Skid Steer",
       description:
-        "Cabless electric skid steer with open operator station. 1,200 kg capacity. Zero emissions, full-day battery life. Ready now.",
+        "Cabless, remote-controlled electric skid steer. 1,200 kg capacity. Zero emissions. Ready now.",
       brand: { "@type": "Brand", name: "FirstGreen" },
       offers: {
         "@type": "Offer",
@@ -127,7 +127,7 @@ const jsonLd = {
       "@type": "Product",
       name: "JCB 19C-1E Electric Mini Excavator",
       description:
-        "Zero emission mini excavator. 2-ton class, full-day battery life. 67% quieter than diesel. Ready now.",
+        "Zero emission mini excavator. 2-ton class, up to 5 hours of continuous use, about a day of typical work. Ready now.",
       brand: { "@type": "Brand", name: "JCB" },
       offers: {
         "@type": "Offer",
@@ -207,11 +207,11 @@ const whoWeHelp = [
 const faqItems = [
   {
     question: "How quickly can I get a machine?",
-    answer: "If equipment is available, same-day pickup is possible from Salinas or Lodi. Delivery typically takes 1-2 days depending on location.",
+    answer: "Call or text to check. If a machine is free, same-day yard pickup is possible in Salinas or Lodi. More notice helps us confirm a machine for your dates, and delivery is scheduled when you book.",
   },
   {
     question: "What is included in the rental?",
-    answer: "The machine arrives fully charged with a full day of runtime. We also include one heavy-duty extension cord, a laminated charging instruction card, standard bucket or forks, operator orientation, and equipment manual. Free yard pickup from Salinas or Lodi. Delivery is available for an additional fee.",
+    answer: "The machine arrives fully charged with a full day of runtime. We also include one heavy-duty extension cord, a laminated charging instruction card, standard bucket or forks, operator orientation, and equipment manual. Free yard pickup from Salinas or Lodi with proof of insurance. Delivery is quoted by distance.",
   },
   {
     question: "Do I need to charge the machine at my job site?",
@@ -331,7 +331,7 @@ export default function HomePage() {
                       ))}
                     </ul>
                     <p className="mt-5 text-xs text-muted-foreground">
-                      Free pickup from Salinas or Lodi. Delivery available statewide.
+                      Free yard pickup with proof of insurance. Delivery quoted by distance.
                     </p>
                     <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
                       <Button asChild variant="lime" className="flex-1">
@@ -443,7 +443,7 @@ export default function HomePage() {
                 A diesel skid steer burns about two gallons an hour. Over an eight-hour day at California prices, that is roughly $90 to $100 in fuel, every working day, on top of the rate. Most yards also expect it back full.
               </p>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                Your Frontline machine shows up fully charged, so day one runs on us. After that, recharge overnight from a standard outlet for about $25 to $35 a day, and return it at any charge. No refueling, no top-off.
+                Your Frontline machine shows up fully charged, so day one runs on us. After that, recharge overnight from a standard outlet for about $25 to $35 a day, and return it with at least 10% battery left. No refueling, no full recharge.
               </p>
             </div>
 
@@ -491,7 +491,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-8 leading-relaxed text-muted-foreground">
-                Delivered full and returned however you like. Over a 5-day week your machine runs on about $100 to $140 of electricity, against $450 to $500 of diesel.
+                Delivered full, returned with at least 10% battery. Over a 5-day week your machine runs on about $100 to $140 of electricity, against $450 to $500 of diesel.
               </p>
               <p className="mt-3 font-heading text-2xl font-semibold text-foreground">
                 That&apos;s roughly $310 to $400 back in your pocket, every week.

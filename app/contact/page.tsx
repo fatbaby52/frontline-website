@@ -73,7 +73,7 @@ export default function ContactPage() {
                         Business Hours
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        Monday - Friday, 7am - 5pm
+                        Monday to Friday, 9 to 5
                       </p>
                     </div>
                   </div>
@@ -85,7 +85,7 @@ export default function ContactPage() {
                         Equipment Yards
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        Salinas, CA (Central Coast)
+                        Salinas, CA (Central Coast). Address sent with your confirmed reservation.
                       </p>
                       <p className="text-sm text-muted-foreground">
                         Lodi, CA (Central Valley)

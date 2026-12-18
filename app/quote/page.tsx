@@ -5,7 +5,7 @@ import { QuoteWizard } from "@/components/forms/quote-wizard";
 export const metadata: Metadata = {
   title: "Request a Rental Quote",
   description:
-    "Request a quote for electric skid steer rentals in California. Same-week availability. DVBE certified.",
+    "Request a quote for electric skid steer rentals in California. Replies within 2 hours during business hours. DVBE certified.",
   alternates: {
     canonical: "https://frontline.rentals/quote",
   },

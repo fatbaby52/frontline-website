@@ -25,7 +25,7 @@ const applicationIcons = [Building2, Home, Hospital, Moon, Wind];
 
 export const metadata: Metadata = {
   title: "JCB 19C-1E Electric Mini Excavator Rental",
-  description: `Rent the JCB 19C-1E electric mini excavator in California. Zero emissions, 67% quieter than diesel. $${machine.dailyRate}/day or ${machine.weeklyRate}/week. DVBE certified. Free pickup Salinas & Lodi.`,
+  description: `Rent the JCB 19C-1E electric mini excavator in California. Zero emissions, 10 dB quieter than the diesel version. $${machine.dailyRate}/day or ${machine.weeklyRate}/week. DVBE certified. Free pickup Salinas & Lodi.`,
   keywords: [
     "JCB 19C-1E rental",
     "electric mini excavator rental California",
@@ -48,7 +48,7 @@ const jsonLd = {
       "@id": "https://frontline.rentals/equipment/jcb-19c-1e#product",
       name: "JCB 19C-1E Electric Mini Excavator",
       description:
-        "Zero emission 2-ton class electric mini excavator for rent in California. Full-day battery runtime, 67% quieter than diesel. Free pickup from Salinas or Lodi, delivery statewide.",
+        "Zero emission 2-ton class electric mini excavator for rent in California. Up to 5 hours of continuous use, 10 dB quieter at the operator station than the diesel version. Free pickup from Salinas or Lodi, delivery statewide.",
       brand: { "@type": "Brand", name: "JCB" },
       image: "https://frontline.rentals/images/jcb-19c-1e.jpg",
       url: "https://frontline.rentals/equipment/jcb-19c-1e",
@@ -163,7 +163,7 @@ export default function Jcb19c1ePage() {
             Specifications
           </h2>
           <div className="mx-auto max-w-2xl">
-            <SpecTable specifications={machine.specifications} />
+            <SpecTable specifications={machine.specifications} sources={machine.specSources} />
           </div>
         </Container>
       </section>
@@ -298,7 +298,7 @@ export default function Jcb19c1ePage() {
 
       <CtaBand
         headline={`Ready to Rent the ${machine.name}?`}
-        subhead="Get a quote in minutes. Same-week availability."
+        subhead="Replies within 2 hours during business hours, Monday to Friday, 9 to 5."
         ctaLabel="Request a Quote"
         ctaHref="/quote?equipment=jcb-19c-1e"
       />

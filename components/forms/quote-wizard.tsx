@@ -193,7 +193,7 @@ export function QuoteWizard() {
           Quote Request Submitted
         </h2>
         <p className="mt-3 text-muted-foreground">
-          We&apos;ll respond within 1 business day. If you need a faster
+          We&apos;ll respond within 2 hours during business hours (Monday to Friday, 9 to 5). If you need a faster
           response, call us directly.
         </p>
         <div className="mt-6 border border-border bg-muted/50 p-4">

@@ -27,7 +27,6 @@ export const metadata: Metadata = {
     "zero emission equipment rental California",
     "utility equipment rental electric",
     "public works electric equipment rental",
-    "PG&E compliant equipment rental",
     "quiet equipment rental urban jobsites",
   ],
   alternates: {
@@ -365,7 +364,7 @@ export default function UtilityPublicWorksPage() {
                   </h3>
                 </div>
                 <p className="text-muted-foreground">
-                  Equipment available from our yards in Salinas and Lodi. Free pickup or delivery throughout California.
+                  Equipment available from our yards in Salinas and Lodi. Free yard pickup with proof of insurance, or delivery anywhere in California for a quoted fee.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {["Salinas", "Lodi", "Bay Area", "Sacramento", "Central Valley"].map(

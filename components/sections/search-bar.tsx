@@ -203,7 +203,7 @@ export function SearchBar({ onResponse }: SearchBarProps) {
                           </div>
                           <div>
                             <p className="font-semibold">Thanks! We'll be in touch soon.</p>
-                            <p className="text-sm text-muted-foreground">Usually within a few hours.</p>
+                            <p className="text-sm text-muted-foreground">Within 2 hours during business hours.</p>
                           </div>
                         </div>
                         <button

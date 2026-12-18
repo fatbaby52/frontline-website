@@ -18,7 +18,7 @@ import { COMPANY } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Electric Equipment Delivery in California",
   description:
-    "Electric skid steer delivery anywhere in California within 48 hours. Free pickup from Salinas or Lodi. Statewide delivery for construction equipment.",
+    "Electric skid steer and mini excavator delivery anywhere in California, quoted by distance. Free yard pickup in Salinas or Lodi.",
   keywords: [
     "electric equipment delivery California",
     "skid steer delivery service",
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: ["/images/og-frontline.jpg"],
-    title: "48-Hour Statewide Delivery | Frontline EV Rentals",
+    title: "Statewide Equipment Delivery | Frontline EV Rentals",
     description:
-      "Electric skid steer delivery anywhere in California within 48 hours.",
+      "Electric equipment delivery anywhere in California, quoted by distance.",
     url: "https://frontline.rentals/delivery",
   },
 };
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
 const deliveryBenefits = [
   {
     icon: Clock,
-    title: "48-Hour Delivery",
+    title: "Quoted Up Front",
     description:
-      "We deliver electric skid steers anywhere in California within 48 hours of confirmation.",
+      "Delivery and return pickup are quoted by distance before you book. More notice helps us confirm a machine for your dates.",
   },
   {
     icon: MapPin,
@@ -54,7 +54,7 @@ const deliveryBenefits = [
     icon: Truck,
     title: "Free Yard Pickup",
     description:
-      "Pick up from our Salinas or Lodi yards at no extra cost if delivery is not needed.",
+      "Pick up from our Salinas or Lodi yard at no charge. Proof of insurance is required.",
   },
   {
     icon: Zap,
@@ -100,7 +100,7 @@ export default function DeliveryPage() {
               Statewide Delivery
             </div>
             <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
-              Delivery Anywhere in California Within 48 Hours
+              Delivery Anywhere in California
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-xl text-white/90">
               Electric skid steers delivered to your job site. Free pickup from Salinas or Lodi, or we bring the equipment to you.
@@ -173,12 +173,12 @@ export default function DeliveryPage() {
                   Yard Pickup
                 </h3>
                 <p className="mt-2 text-muted-foreground">
-                  Pick up equipment from our Salinas or Lodi yard at no additional cost.
+                  Pick up equipment from our Salinas or Lodi yard at no charge. Proof of insurance is required.
                 </p>
                 <ul className="mt-6 space-y-3">
                   {[
                     "No delivery fee",
-                    "Same-day availability",
+                    "Address sent with your confirmed reservation",
                     "Operator orientation included",
                     "Flexible pickup times",
                   ].map((item) => (
@@ -207,14 +207,14 @@ export default function DeliveryPage() {
                   Job Site Delivery
                 </h3>
                 <p className="mt-2 text-muted-foreground">
-                  We deliver to your job site anywhere in California within 48 hours.
+                  We deliver to your job site anywhere in California for a fee quoted by distance.
                 </p>
                 <ul className="mt-6 space-y-3">
                   {[
-                    "48-hour delivery anywhere in CA",
+                    "Fee quoted by distance before you book",
                     "Equipment arrives charged",
                     "On-site orientation available",
-                    "Return pickup included",
+                    "Return pickup included in the quote",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3">
                       <Check className="h-5 w-5 text-primary" />
@@ -353,7 +353,7 @@ export default function DeliveryPage() {
                   Equipment Arrives
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Delivery within 48 hours. Equipment arrives charged and ready.
+                  Equipment arrives charged and ready on the agreed date.
                 </p>
               </div>
             </div>
@@ -364,7 +364,7 @@ export default function DeliveryPage() {
       {/* Final CTA */}
       <CtaBand
         headline="Need Equipment Delivered to Your Job Site?"
-        subhead="Get a delivery quote. We reach anywhere in California within 48 hours."
+        subhead="Get a delivery quote. More notice helps us confirm your dates."
         ctaLabel="Get Delivery Quote"
         ctaHref="/quote"
         secondaryCtaLabel="Call Us"

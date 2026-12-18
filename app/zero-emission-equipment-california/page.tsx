@@ -238,10 +238,10 @@ export default function ZeroEmissionEquipmentCaliforniaPage() {
               {/* Elise 1200 CBL */}
               <div className="border border-border bg-card p-6">
                 <h3 className="font-heading text-xl font-semibold text-foreground">
-                  Elise 1200 CBL (Cabless)
+                  Elise 1200 CBL (Remote Controlled)
                 </h3>
                 <p className="mt-2 text-muted-foreground">
-                  Compact and maneuverable, ideal for tighter access work.
+                  Cabless and run by wireless remote, so the operator stands clear on tight-access work.
                 </p>
                 <p className="mt-4 text-lg font-semibold text-primary">
                   Starting at $450 per day

@@ -119,7 +119,7 @@ export default function Elise1200Page() {
             Specifications
           </h2>
           <div className="mx-auto max-w-2xl">
-            <SpecTable specifications={machine.specifications} />
+            <SpecTable specifications={machine.specifications} sources={machine.specSources} />
           </div>
         </Container>
       </section>
@@ -275,7 +275,7 @@ export default function Elise1200Page() {
 
       <CtaBand
         headline={`Ready to Rent the ${machine.name}?`}
-        subhead="Get a quote in minutes. Same-week availability."
+        subhead="Replies within 2 hours during business hours, Monday to Friday, 9 to 5."
         ctaLabel="Request a Quote"
         ctaHref="/quote?equipment=elise-1200"
       />

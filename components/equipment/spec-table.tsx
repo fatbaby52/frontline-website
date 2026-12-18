@@ -1,9 +1,11 @@
 interface SpecTableProps {
   specifications: Record<string, string>;
+  sources?: { label: string; url: string }[];
 }
 
-export function SpecTable({ specifications }: SpecTableProps) {
+export function SpecTable({ specifications, sources }: SpecTableProps) {
   return (
+    <div>
     <div className="overflow-hidden border border-border">
       <table className="w-full">
         <tbody>
@@ -22,6 +24,21 @@ export function SpecTable({ specifications }: SpecTableProps) {
           ))}
         </tbody>
       </table>
+    </div>
+    {sources && sources.length > 0 && (
+      <p className="mt-3 text-sm text-muted-foreground">
+        Manufacturer figures from{" "}
+        {sources.map((source, index) => (
+          <span key={source.url}>
+            {index > 0 && " and "}
+            <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
+              {source.label}
+            </a>
+          </span>
+        ))}
+        .
+      </p>
+    )}
     </div>
   );
 }

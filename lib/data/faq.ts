@@ -20,12 +20,12 @@ export const faqData: FAQCategory[] = [
       {
         question: "What are your rental rates?",
         answer:
-          "The Elise 1200 rents for $525/day and the CBL 1200 for $450/day. All machines, including the JCB 19C-1E, rent for $1,200/week. Contact us for monthly rates. All rates include standard bucket or forks.",
+          "The Elise 1200 rents for $525/day, and the Elise 1200 CBL and JCB 19C-1E for $450/day. For a limited time, all machines, including the JCB 19C-1E, rent for $1,200/week. Contact us for monthly rates. All rates include standard bucket or forks.",
       },
       {
         question: "What's included with the rental?",
         answer:
-          "Every rental includes your choice of standard bucket or forks, basic operator orientation, equipment manuals and safety documentation, and free pickup from our Salinas or Lodi yards.",
+          "Every rental includes your choice of standard bucket or forks, basic operator orientation, equipment manuals and safety documentation, and free pickup from our Salinas or Lodi yards with proof of insurance.",
       },
     ],
   },
@@ -35,12 +35,12 @@ export const faqData: FAQCategory[] = [
       {
         question: "Where can I pick up equipment?",
         answer:
-          "We have yards in Salinas (Central Coast) and Lodi (Central Valley). Pickup during business hours is free.",
+          "We have yards in Salinas (Central Coast) and Lodi (Central Valley). Yard pickup is free with proof of insurance. The yard address is sent with your confirmed reservation.",
       },
       {
         question: "Do you deliver?",
         answer:
-          "Yes. Delivery is available throughout California at pass-through cost based on distance. We use trusted local hauling partners.",
+          "Yes. Yes. Delivery is available throughout California for a fee quoted by distance, including return pickup. We use trusted local hauling partners.",
       },
       {
         question: "What's your service area?",
@@ -55,7 +55,7 @@ export const faqData: FAQCategory[] = [
       {
         question: "How long does the battery last?",
         answer:
-          "Both units provide full-day runtime under normal operating conditions. We recommend overnight charging for multi-day rentals.",
+          "The Elise skid steers run a full workday under normal use. The JCB 19C-1E runs up to 5 hours of continuous digging, which is about a day of typical work with breaks and repositioning. We recommend overnight charging for multi-day rentals.",
       },
       {
         question: "What power do I need for charging?",
@@ -100,7 +100,7 @@ export const faqData: FAQCategory[] = [
       {
         question: "Are you DVBE certified?",
         answer:
-          "Yes. Frontline EV Rentals is a certified Disabled Veteran Business Enterprise (DVBE) in California, as well as certified Small Business and Small Business - Public Works. Our CA Certification ID is #2048623.",
+          "Yes. Frontline EV Rentals is a certified Disabled Veteran Business Enterprise (DVBE) in California, and a certified Small Business (Micro). Our CA Certification ID is #2048623. We are also a self-reported Service-Disabled Veteran-Owned Small Business (SDVOSB) on SAM.gov.",
       },
       {
         question: "Can I use your rental toward DVBE goals?",
@@ -120,7 +120,7 @@ export const faqData: FAQCategory[] = [
       {
         question: "How far in advance should I book?",
         answer:
-          "Book as early as possible. Popular dates fill quickly, especially during peak construction season. Two weeks advance notice is recommended.",
+          "As early as you can. More notice helps us confirm a machine for your dates, especially in peak construction season. For short-notice needs, call or text and we will tell you what is free.",
       },
       {
         question: "Is there after-hours support?",
@@ -130,7 +130,7 @@ export const faqData: FAQCategory[] = [
       {
         question: "How do I get a quote?",
         answer:
-          "Use our online quote form, email alex@frontline.rentals, or call (831) 262-2847. We respond within one business day.",
+          "Use our online quote form, email alex@frontline.rentals, or call (831) 262-2847. We respond within 2 hours during business hours (Monday to Friday, 9 to 5).",
       },
     ],
   },

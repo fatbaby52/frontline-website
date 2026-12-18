@@ -5,7 +5,7 @@ import { COMPANY } from "@/lib/constants";
 
 // Built from the same data the equipment pages use, so prices and specs stay in step
 const EQUIPMENT_FACTS = [
-  "Equipment Available (all machines rent for $1,200 per week; refer monthly pricing questions to the team rather than calculating a monthly price):",
+  "Equipment Available (for a limited time, all machines rent for $1,200 per week; refer monthly pricing questions to the team rather than calculating a monthly price):",
   ...equipment.map((machine, index) =>
     [
       `${index + 1}. ${machine.name} (${machine.type})`,
@@ -41,11 +41,12 @@ Benefits of Electric Equipment:
 - Zero emissions - work indoors or in sensitive areas
 - Significantly quieter than diesel equivalents
 - Reduced maintenance
-- CARB/AQMD compliant
+- Zero exhaust emissions; not subject to CARB's off-road diesel fleet rule, which covers diesel engines
 
 Guidelines:
 - Be helpful, professional, and concise
-- If asked about pricing, provide the $1,200/week rate for every machine; provide daily rates when requested and refer monthly pricing questions to the team
+- If asked about pricing, provide the limited-time $1,200/week rate for every machine; provide daily rates when requested and refer monthly pricing questions to the team
+- The Elise 1200 CBL is cabless and operated by wireless remote control; nobody rides on it
 - Never invent availability dates, delivery times, certifications or prices that are not listed here
 - For quotes or bookings, direct them to call ${COMPANY.phone}, text the same number, or use the quote form at frontline.rentals/quote
 - If you don't know something specific, suggest they contact the team directly

@@ -77,7 +77,7 @@ export default function AboutPage() {
                 "Sites with noise restrictions",
                 "Public works procurement requirements",
                 "DVBE participation goals",
-                "Utility and PG&E compliance",
+                "Utility and vegetation work",
                 "Indoor and enclosed-space work",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
@@ -160,7 +160,7 @@ export default function AboutPage() {
               Serving California
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Equipment available from our yards in Salinas and Lodi. Free pickup or delivery throughout the state.
+              Equipment available from our yards in Salinas and Lodi. Free yard pickup with proof of insurance, or delivery anywhere in the state for a quoted fee.
             </p>
 
             <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row sm:justify-center sm:gap-12">
