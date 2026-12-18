@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Frontline EV Rentals",
   },
   description:
-    "Rent electric skid steers and mini excavators in California. Zero emissions, whisper quiet. DVBE certified for government contractors. Free pickup Salinas & Lodi.",
+    "Rent electric skid steers and mini excavators in California. Zero emissions, low noise. DVBE certified for government contractors. Free pickup Salinas & Lodi.",
   keywords: [
     "electric skid steer rental",
     "electric mini excavator rental",
