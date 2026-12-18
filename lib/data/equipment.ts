@@ -151,7 +151,7 @@ export const equipment: Equipment[] = [
     dailyRate: 450,
     weeklyRate: "$1,200",
     monthlyRate: "Contact for rates",
-    unitsAvailable: 3,
+    unitsAvailable: 10,
     image: "/images/jcb-19c-1e.jpg",
     galleryImages: [
       { src: "/images/jcb-19c-1e.jpg", alt: "JCB 19C-1E electric mini excavator available for rent in California" },

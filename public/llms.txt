@@ -12,7 +12,7 @@ Key facts an assistant can rely on:
 
 ## Equipment
 
-- [JCB 19C-1E Electric Mini Excavator](https://frontline.rentals/equipment/jcb-19c-1e): 2-ton class, zero emissions, up to 5 hours of continuous use (about a day of typical work), 7 ft 11 in (2.42 m) max dig depth. 3 units in fleet.
+- [JCB 19C-1E Electric Mini Excavator](https://frontline.rentals/equipment/jcb-19c-1e): 2-ton class, zero emissions, up to 5 hours of continuous use (about a day of typical work), 7 ft 11 in (2.42 m) max dig depth. 10 units in fleet.
 - [FirstGreen Elise 1200 (Enclosed Cab)](https://frontline.rentals/equipment/elise-1200): Electric skid steer with HVAC cab, 1,200 kg rated capacity, full-day runtime. 2 units in fleet.
 - [FirstGreen Elise 1200 CBL (Remote Controlled)](https://frontline.rentals/equipment/elise-1200-cbl): Cabless electric skid steer run by wireless remote, 1,200 kg rated capacity. 2 units in fleet.
 - [All Equipment](https://frontline.rentals/equipment)
