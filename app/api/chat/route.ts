@@ -35,7 +35,9 @@ Services:
 - Electric skid steer and mini excavator rentals (daily and weekly rates listed; monthly by quote)
 - Drone & LiDAR surveying services
 - Project management consulting (DVBE partnership opportunities)
-- Statewide delivery available (pass-through cost)
+- Statewide delivery for a fee quoted by distance (includes return pickup); free yard pickup in Salinas or Lodi with proof of insurance; the yard address is sent with a confirmed reservation
+- Response time: within 2 hours during business hours, Monday to Friday, 9 to 5
+- Certifications: California DVBE and Small Business (Micro), certification #2048623; self-reported SDVOSB on SAM.gov
 
 Benefits of Electric Equipment:
 - Zero emissions - work indoors or in sensitive areas

@@ -258,7 +258,7 @@ export default function HomePage() {
       {/* Hero */}
       <Hero
         headline="Electric skid steers and excavators. Ready now."
-        subhead="Zero-emission rentals across California, from $450 a day or $1,200 a week. Fully charged. No diesel, no fumes, low noise."
+        subhead="Zero-emission rentals across California, from $450 a day, or $1,200 a week for a limited time. Fully charged. No diesel, no fumes, low noise."
         primaryCta={{ label: "Check availability", href: "/quote" }}
         serviceArea="Serving Salinas, Monterey County, Lodi, and surrounding California markets."
         backgroundImage="/images/PXL_20260403_233921526.MP.jpg"
@@ -535,7 +535,7 @@ export default function HomePage() {
           </div>
           <div className="flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16">
             <p className="text-[0.8125rem] font-medium text-on-dark/70">
-              On Hand · Not Brokered
+              On hand, not brokered
             </p>
             <h2 className="mt-3 font-heading text-3xl font-semibold text-on-dark lg:text-4xl">
               Real Fleet. Ready Now.
@@ -738,7 +738,7 @@ export default function HomePage() {
             <div className="section-rule" aria-hidden="true" />
             <h2 className={`mt-3 ${h2Class}`}>Where We Serve</h2>
             <p className="mt-3 text-lg text-muted-foreground">
-              Free pickup from Salinas or Lodi. Delivery available throughout California.
+              Free yard pickup in Salinas or Lodi with proof of insurance. Delivery anywhere in California, quoted by distance.
             </p>
 
             <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">

@@ -99,8 +99,7 @@ export default function ContactPage() {
                     Service Area
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    We serve all of California. Free pickup from Salinas or
-                    Lodi. Delivery available statewide at pass-through cost.
+                    We serve all of California. Free yard pickup in Salinas or Lodi with proof of insurance; the address is sent with your confirmed reservation. Delivery is quoted by distance.
                   </p>
                 </div>
               </div>
