@@ -54,13 +54,18 @@ export function Footer() {
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
             {/* Company info */}
             <div className="lg:col-span-2">
-              <Image
-                src="/images/logo.png"
-                alt="Frontline EV Rentals"
-                width={180}
-                height={60}
-                className="h-12 w-auto brightness-0 invert"
-              />
+              <Link href="/" className="inline-flex items-center gap-3" aria-label="Frontline EV Rentals home">
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white" aria-hidden="true">
+                  <Image
+                    src="/images/logo.png"
+                    alt=""
+                    width={116}
+                    height={116}
+                    className="absolute -left-[34px] -top-[19px] h-[116px] w-[116px] max-w-none"
+                  />
+                </span>
+                <span className="text-lg font-extrabold tracking-tight text-on-dark">Frontline EV Rentals</span>
+              </Link>
               <p className="mt-4 max-w-sm text-on-dark/70">
                 Electric construction equipment rentals for California contractors.
                 DVBE certified.
