@@ -116,7 +116,7 @@ export function Footer() {
           <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-on-dark/10 pt-8 sm:flex-row">
             <div className="flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-2 text-sm font-medium text-on-dark before:h-1.5 before:w-1.5 before:rounded-full before:bg-lime">
-                DVBE Certified
+                DVBE certified
               </span>
               <span className="text-xs text-on-dark/60">
                 CA {COMPANY.certificationId} • CAGE {COMPANY.cageCode}

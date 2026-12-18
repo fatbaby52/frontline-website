@@ -518,7 +518,7 @@ export default function HomePage() {
                 <div
                   key={index}
                   className={`relative overflow-hidden bg-concrete-2 ${
-                    index === 0 ? "col-span-2 row-span-2" : "aspect-[4/3]"
+                    index === 0 ? "col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto" : "aspect-[4/3]"
                   }`}
                 >
                   <Image
