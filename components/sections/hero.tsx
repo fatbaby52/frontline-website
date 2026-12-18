@@ -5,6 +5,7 @@ import { COMPANY } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 interface HeroProps {
+  frameStats?: { left: string; right: string };
   headline: string;
   subhead: string;
   primaryCta?: { label: string; href: string };
@@ -46,6 +47,7 @@ export function Hero({
   backgroundImage,
   serviceArea,
   microcopy,
+  frameStats,
 }: HeroProps) {
   // Homepage: strong typography and a square fleet-photo frame from the flyer.
   if (backgroundImage) {
@@ -88,6 +90,9 @@ export function Hero({
                   </span>
                 </a>
               </div>
+              {serviceArea && (
+                <p className="mt-8 max-w-[52ch] text-sm text-muted-foreground">{serviceArea}</p>
+              )}
             </div>
 
             <div className="border-2 border-ink bg-concrete-2">
@@ -106,19 +111,16 @@ export function Hero({
                   quality={85}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t-2 border-ink bg-lime px-4 py-3 text-sm font-semibold">
-                <span>DVBE certified</span>
-                <span>CA #2048623</span>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-2 border-ink bg-lime px-4 py-3 text-sm font-semibold">
+                <span>{frameStats?.left ?? "DVBE certified"}</span>
+                <span>{frameStats?.right ?? "CA #2048623"}</span>
               </div>
             </div>
           </div>
 
-          {(badges?.length || serviceArea) && (
-            <div className="flex flex-col gap-3 border-t-2 border-ink py-5 sm:flex-row sm:items-center sm:justify-between">
-              {badges && badges.length > 0 && <Badges badges={badges} />}
-              {serviceArea && (
-                <p className="text-sm text-muted-foreground">{serviceArea}</p>
-              )}
+          {badges && badges.length > 0 && (
+            <div className="border-t-2 border-ink py-5">
+              <Badges badges={badges} />
             </div>
           )}
         </Container>

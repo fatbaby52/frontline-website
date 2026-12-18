@@ -6,9 +6,7 @@ import {
   MapPin,
   Check,
   Zap,
-  Volume2,
   ShieldCheck,
-  Truck,
   Building2,
   TreePine,
   Users,
@@ -140,33 +138,6 @@ const jsonLd = {
   ],
 };
 
-const valueProps = [
-  {
-    icon: Zap,
-    title: "Zero emissions",
-    description:
-      "Ideal for compliance-driven jobs and locations where diesel is a problem.",
-  },
-  {
-    icon: Volume2,
-    title: "Low noise",
-    description:
-      "Great for urban work, schools, hospitals, campuses, and sensitive job sites.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "DVBE value",
-    description:
-      "Supports participation goals for public contracts and procurement efforts.",
-  },
-  {
-    icon: Truck,
-    title: "Delivery and flexibility",
-    description:
-      "Equipment available from Salinas and Lodi with practical rental options.",
-  },
-];
-
 const jobFits = [
   "Tight-access, indoor, and enclosed spaces",
   "Schools, campuses, and hospitals",
@@ -225,6 +196,8 @@ const faqJsonLd = {
 
 const h2Class = "font-heading text-3xl font-bold text-foreground lg:text-4xl";
 
+const fleetTotal = equipment.reduce((sum, item) => sum + item.unitsAvailable, 0);
+
 export default function HomePage() {
   return (
     <>
@@ -244,13 +217,11 @@ export default function HomePage() {
         primaryCta={{ label: "Check availability", href: "/quote" }}
         serviceArea="Serving Salinas, Monterey County, Lodi, and surrounding California markets."
         backgroundImage="/images/PXL_20260403_233921526.MP.jpg"
+        frameStats={{ left: `${fleetTotal} machines in fleet`, right: "Salinas and Lodi yards" }}
         microcopy={`Available now. Call ${COMPANY.phone} or message us to check current fleet availability.`}
       />
 
       <RateBoard />
-
-      {/* AI Search Assistant */}
-      <SearchBar />
 
       {/* Available Equipment */}
       <section className="pb-20 pt-10 lg:pb-24 lg:pt-12">
@@ -326,29 +297,6 @@ export default function HomePage() {
             <p className="mt-6 text-sm text-muted-foreground">
               Free yard pickup in Salinas or Lodi with proof of insurance. Delivery quoted by distance.
             </p>
-          </div>
-        </Container>
-      </section>
-
-      {/* Why contractors choose Frontline */}
-      <section className="py-20 lg:py-24">
-        <Container>
-          <div className="section-rule" aria-hidden="true" />
-          <h2 className={`mt-3 max-w-2xl ${h2Class}`}>
-            Why contractors choose Frontline
-          </h2>
-          <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {valueProps.map((prop) => (
-              <div key={prop.title} className="border-t border-border pt-6">
-                <prop.icon className="h-5 w-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="mt-4 font-heading text-xl font-semibold text-foreground">
-                  {prop.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {prop.description}
-                </p>
-              </div>
-            ))}
           </div>
         </Container>
       </section>
@@ -446,44 +394,23 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Real Fleet, Ready Now */}
-      <section className="bg-teal-dark text-on-dark">
-        <div className="grid items-stretch lg:grid-cols-[1.05fr_1fr]">
-          <div className="relative min-h-[320px] lg:min-h-[480px]">
-            <Image
-              src="/images/fleet-hero.png"
-              alt="Frontline EV Rentals electric skid steer fleet available in Salinas and Lodi, California"
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16">
-            <p className="text-[0.8125rem] font-medium text-on-dark/70">
-              On hand, not brokered
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-semibold text-on-dark lg:text-4xl">
-              Real fleet. Ready now.
-            </h2>
-            <p className="mt-5 max-w-md leading-relaxed text-on-dark/75">
-              Frontline EV Rentals is not brokering equipment or taking inquiries for future inventory. Our electric skid steers are in fleet, on hand, and ready for real jobs.
-            </p>
-            <ul className="mt-6 space-y-3 text-sm text-on-dark">
-              {[
-                "Charged and tested",
-                "Available now",
-                "Based in Salinas and Lodi",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-3">
-                  <Check className="h-4 w-4 shrink-0 text-lime" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+      {/* Real fleet */}
+      <section className="bg-teal-dark py-20 text-on-dark lg:py-24">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
+            <div>
+              <h2 className="font-heading text-3xl font-bold text-on-dark lg:text-4xl">
+                Real fleet. Ready now.
+              </h2>
+              <p className="mt-4 max-w-2xl leading-relaxed text-on-dark/75">
+                Frontline EV Rentals is not brokering equipment or taking inquiries for future inventory. Our electric skid steers are in fleet, on hand, and ready for real jobs. Photos taken at our Salinas location.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" variant="lime">
                 <Link href="/quote">Check availability</Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-on-dark/30 text-on-dark hover:border-on-dark/60 hover:bg-white/5">
+              <Button asChild size="lg" variant="outline" className="border-on-dark/30 bg-transparent text-on-dark hover:border-on-dark/60 hover:bg-white/5 hover:text-on-dark">
                 <a href={COMPANY.phoneHref}>
                   <Phone className="h-4 w-4" />
                   {COMPANY.phone}
@@ -491,19 +418,7 @@ export default function HomePage() {
               </Button>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Fleet Gallery */}
-      <section className="py-20 lg:py-24">
-        <Container>
-          <div>
-            <div className="section-rule" aria-hidden="true" />
-            <h2 className={`mt-3 ${h2Class}`}>Our fleet up close</h2>
-            <p className="mt-3 max-w-2xl text-muted-foreground">
-              Real equipment, real photos. See the FirstGreen Elise 1200 electric skid steers in our fleet.
-            </p>
-            <div className="mt-10 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
               {[
                 { src: "/images/PXL_20260403_234229515.MP.jpg", alt: "Frontline fleet showing cab and cabless electric skid steers" },
                 { src: "/images/PXL_20260403_233921526.MP.jpg", alt: "FirstGreen Elise 1200 CBL electric skid steer side view" },
@@ -530,10 +445,6 @@ export default function HomePage() {
                   />
                 </div>
               ))}
-            </div>
-            <p className="mt-5 text-sm text-muted-foreground">
-              Photos taken at our Salinas location. Equipment available for pickup or delivery throughout California.
-            </p>
           </div>
         </Container>
       </section>
@@ -759,9 +670,13 @@ export default function HomePage() {
       <section className="border-y border-border bg-concrete-2 py-20 lg:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-            <div>
+            <div className="lg:sticky lg:top-36 lg:self-start">
               <div className="section-rule" aria-hidden="true" />
               <h2 className={`mt-3 ${h2Class}`}>Common questions</h2>
+              <p className="mt-8 text-sm font-semibold text-foreground">Ask your own question</p>
+              <div className="mt-3">
+                <SearchBar embedded />
+              </div>
             </div>
             <div className="border-t border-foreground/15">
               {faqItems.map((item) => (
@@ -779,56 +694,38 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Related contractor resources */}
-      <section className="py-12">
-        <Container>
-          <div>
-            <h3 className="font-sans text-sm font-medium tracking-normal text-muted-foreground">
-              Related contractor resources
-            </h3>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <Link href="/dvbe-equipment-rental" className="text-primary underline-offset-4 hover:underline">DVBE equipment rental</Link>
-              <Link href="/dvbe-participation" className="text-primary underline-offset-4 hover:underline">DVBE participation support</Link>
-              <Link href="/for-contractors" className="text-primary underline-offset-4 hover:underline">Contractor information</Link>
-              <Link href="/zero-emission-equipment-california" className="text-primary underline-offset-4 hover:underline">Zero-emission equipment in California</Link>
-              <Link href="/utility-public-works" className="text-primary underline-offset-4 hover:underline">Utility and public works</Link>
-            </div>
-          </div>
-        </Container>
-      </section>
-
       {/* Final CTA */}
-      <section className="bg-primary py-20 text-on-dark lg:py-24">
+      <section className="border-t-2 border-ink bg-lime py-16 text-ink lg:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-heading text-4xl font-semibold text-on-dark lg:text-5xl">
-              Ready to rent?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-on-dark/75">
-              Tell us your job location and dates. We will confirm availability and get you a quote.
-            </p>
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" variant="lime">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
+            <div>
+              <h2 className="font-heading text-4xl font-bold text-ink lg:text-5xl">
+                Ready to rent?
+              </h2>
+              <p className="mt-4 max-w-xl text-lg text-ink/80">
+                Tell us your job location and dates. We will confirm availability and get you a quote.
+              </p>
+              <p className="mt-3 text-sm text-ink/70">
+                Equipment ready now from Salinas and Lodi. Fast response on availability.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <Button asChild size="lg">
                 <a href={COMPANY.phoneHref}>
                   <Phone className="h-4 w-4" />
                   Call {COMPANY.phone}
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-on-dark/30 text-on-dark hover:border-on-dark/60 hover:bg-white/5">
+              <Button asChild size="lg" variant="outline" className="border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-lime">
                 <a href={COMPANY.smsHref}>
                   <MessageSquare className="h-4 w-4" />
                   Text us
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-on-dark/30 text-on-dark hover:border-on-dark/60 hover:bg-white/5">
-                <Link href="/quote">
-                  Request a quote
-                </Link>
+              <Button asChild size="lg" variant="outline" className="border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-lime">
+                <Link href="/quote">Request a quote</Link>
               </Button>
             </div>
-            <p className="mt-7 text-sm text-on-dark/65">
-              Equipment ready now from Salinas and Lodi. Fast response on availability.
-            </p>
           </div>
         </Container>
       </section>
