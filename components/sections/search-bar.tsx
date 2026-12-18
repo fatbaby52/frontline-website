@@ -5,10 +5,11 @@ import { Send, Sparkles, Loader2 } from "lucide-react";
 import { Container } from "@/components/layout/container";
 
 interface SearchBarProps {
+  embedded?: boolean;
   onResponse?: (question: string, answer: string) => void;
 }
 
-export function SearchBar({ onResponse }: SearchBarProps) {
+export function SearchBar({ onResponse, embedded = false }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [answer, setAnswer] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -88,10 +89,8 @@ export function SearchBar({ onResponse }: SearchBarProps) {
     inputRef.current?.focus();
   };
 
-  return (
-    <section className="pb-10 pt-10">
-      <Container>
-        <div className="max-w-3xl">
+  const body = (
+        <div className={embedded ? "" : "max-w-3xl"}>
           {/* Search Input */}
           <div className="border-2 border-ink bg-paper p-2">
             <form onSubmit={handleSubmit} className="flex gap-2">
@@ -220,7 +219,13 @@ export function SearchBar({ onResponse }: SearchBarProps) {
             )}
           </div>
         </div>
-      </Container>
+  );
+
+  if (embedded) return body;
+
+  return (
+    <section className="pb-10 pt-10">
+      <Container>{body}</Container>
     </section>
   );
 }
