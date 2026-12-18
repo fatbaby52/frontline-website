@@ -694,56 +694,38 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Related contractor resources */}
-      <section className="py-12">
-        <Container>
-          <div>
-            <h3 className="font-sans text-sm font-medium tracking-normal text-muted-foreground">
-              Related contractor resources
-            </h3>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <Link href="/dvbe-equipment-rental" className="text-primary underline-offset-4 hover:underline">DVBE equipment rental</Link>
-              <Link href="/dvbe-participation" className="text-primary underline-offset-4 hover:underline">DVBE participation support</Link>
-              <Link href="/for-contractors" className="text-primary underline-offset-4 hover:underline">Contractor information</Link>
-              <Link href="/zero-emission-equipment-california" className="text-primary underline-offset-4 hover:underline">Zero-emission equipment in California</Link>
-              <Link href="/utility-public-works" className="text-primary underline-offset-4 hover:underline">Utility and public works</Link>
-            </div>
-          </div>
-        </Container>
-      </section>
-
       {/* Final CTA */}
-      <section className="bg-primary py-20 text-on-dark lg:py-24">
+      <section className="border-t-2 border-ink bg-lime py-16 text-ink lg:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-heading text-4xl font-semibold text-on-dark lg:text-5xl">
-              Ready to rent?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-on-dark/75">
-              Tell us your job location and dates. We will confirm availability and get you a quote.
-            </p>
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" variant="lime">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
+            <div>
+              <h2 className="font-heading text-4xl font-bold text-ink lg:text-5xl">
+                Ready to rent?
+              </h2>
+              <p className="mt-4 max-w-xl text-lg text-ink/80">
+                Tell us your job location and dates. We will confirm availability and get you a quote.
+              </p>
+              <p className="mt-3 text-sm text-ink/70">
+                Equipment ready now from Salinas and Lodi. Fast response on availability.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <Button asChild size="lg">
                 <a href={COMPANY.phoneHref}>
                   <Phone className="h-4 w-4" />
                   Call {COMPANY.phone}
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-on-dark/30 text-on-dark hover:border-on-dark/60 hover:bg-white/5">
+              <Button asChild size="lg" variant="outline" className="border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-lime">
                 <a href={COMPANY.smsHref}>
                   <MessageSquare className="h-4 w-4" />
                   Text us
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-on-dark/30 text-on-dark hover:border-on-dark/60 hover:bg-white/5">
-                <Link href="/quote">
-                  Request a quote
-                </Link>
+              <Button asChild size="lg" variant="outline" className="border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-lime">
+                <Link href="/quote">Request a quote</Link>
               </Button>
             </div>
-            <p className="mt-7 text-sm text-on-dark/65">
-              Equipment ready now from Salinas and Lodi. Fast response on availability.
-            </p>
           </div>
         </Container>
       </section>

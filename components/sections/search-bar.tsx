@@ -100,7 +100,7 @@ export function SearchBar({ onResponse, embedded = false }: SearchBarProps) {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Ask about equipment, pricing, delivery..."
+                  placeholder={embedded ? "Ask about rates or delivery" : "Ask about equipment, pricing, delivery..."}
                   aria-label="Ask a question about our equipment"
                   className="w-full border-0 bg-transparent px-4 py-3 text-base outline-none placeholder:text-muted-foreground/70"
                   disabled={isLoading || hasAsked}
