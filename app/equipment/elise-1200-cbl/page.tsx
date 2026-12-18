@@ -55,16 +55,8 @@ export default function Elise1200CBLPage() {
               </h1>
               <p className="mt-3 text-lg text-white/70">{machine.tagline}</p>
               <div className="mt-6">
-                <div className="flex items-center gap-3">
-                  <PricingDisplay
-                    dailyRate={machine.dailyRate}
-                    size="lg"
-                    className="[&_span]:text-white [&_span.text-muted-foreground]:text-white/60 [&_span.text-primary]:text-white"
-                  />
-                </div>
-                <p className="mt-2 text-sm text-white/50">
-                  {machine.weeklyRate}/week for a limited time. Monthly rates available
-                </p>
+                <PricingDisplay dailyRate={machine.dailyRate} weeklyRate={machine.weeklyRate} tone="dark" />
+                <p className="mt-3 text-sm text-white/50">Monthly rates on request.</p>
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button
@@ -72,7 +64,7 @@ export default function Elise1200CBLPage() {
                   size="lg"
                   variant="lime"
                 >
-                  <Link href="/quote?equipment=elise-1200-cbl">Check Availability</Link>
+                  <Link href="/quote?equipment=elise-1200-cbl">Check availability</Link>
                 </Button>
                 <Button
                   asChild
@@ -144,7 +136,7 @@ export default function Elise1200CBLPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="font-semibold text-foreground">
-                    Product Brochure
+                    Product brochure
                   </p>
                   <p className="text-sm text-muted-foreground">
                     Full specification sheet
@@ -178,7 +170,7 @@ export default function Elise1200CBLPage() {
         </Container>
       </section>
 
-      {/* What's Included */}
+      {/* What's included */}
       <section className="py-16 lg:py-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-2">
@@ -197,7 +189,7 @@ export default function Elise1200CBLPage() {
             </div>
             <div>
               <h2 className="mb-6 font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-                Optional Add-ons
+                Optional add-ons
               </h2>
               <ul className="space-y-3">
                 {machine.optional.map((item) => (
@@ -212,7 +204,7 @@ export default function Elise1200CBLPage() {
         </Container>
       </section>
 
-      {/* Ideal Applications */}
+      {/* Ideal applications */}
       <section className="bg-bg-alt py-16 lg:py-24">
         <Container>
           <h2 className="mb-8 text-center font-heading text-2xl font-semibold text-foreground lg:text-3xl">
@@ -273,9 +265,9 @@ export default function Elise1200CBLPage() {
       </section>
 
       <CtaBand
-        headline="Ready to Rent the Elise 1200 CBL?"
+        headline="Ready to rent the Elise 1200 CBL?"
         subhead="Check availability and get a quote."
-        ctaLabel="Check Availability"
+        ctaLabel="Check availability"
         ctaHref="/quote?equipment=elise-1200-cbl"
       />
     </>

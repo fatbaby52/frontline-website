@@ -373,7 +373,7 @@ export default function HomePage() {
             <div>
               <div className="grid gap-5 sm:grid-cols-2">
                 {/* Diesel Side */}
-                <div className="border border-border bg-paper p-6">
+                <div className="border-2 border-ink bg-paper p-6">
                   <h3 className="font-heading text-xl font-semibold text-foreground">Diesel rental</h3>
                   <p className="mt-0.5 text-xs text-muted-foreground">Conventional</p>
                   <dl className="mt-5 text-sm">
@@ -387,27 +387,27 @@ export default function HomePage() {
                     </div>
                     <div className="flex items-baseline justify-between gap-4 border-t border-border pt-4">
                       <dt className="text-foreground">Over a 5-day week</dt>
-                      <dd className="font-heading text-2xl font-semibold text-foreground">$450–$500</dd>
+                      <dd className="rate-price text-2xl text-foreground">$450–$500</dd>
                     </div>
                   </dl>
                 </div>
 
                 {/* Frontline Side */}
-                <div className="border border-primary/40 bg-paper p-6">
-                  <h3 className="font-heading text-xl font-semibold text-primary">Frontline electric</h3>
-                  <p className="mt-0.5 text-xs text-muted-foreground">Zero emission</p>
+                <div className="border-2 border-ink bg-ink p-6 text-on-dark">
+                  <h3 className="font-heading text-xl font-semibold text-on-dark">Frontline electric</h3>
+                  <p className="mt-0.5 text-xs text-on-dark/60">Zero emission</p>
                   <dl className="mt-5 text-sm">
-                    <div className="flex items-baseline justify-between gap-4 border-t border-border py-3">
-                      <dt className="text-muted-foreground">Day one, delivered full</dt>
-                      <dd className="font-medium text-foreground">$0</dd>
+                    <div className="flex items-baseline justify-between gap-4 border-t border-white/15 py-3">
+                      <dt className="text-on-dark/70">Day one, delivered full</dt>
+                      <dd className="font-medium text-on-dark">$0</dd>
                     </div>
-                    <div className="flex items-baseline justify-between gap-4 border-t border-border py-3">
-                      <dt className="text-muted-foreground">Recharge per added day</dt>
-                      <dd className="font-medium text-foreground">$25–$35</dd>
+                    <div className="flex items-baseline justify-between gap-4 border-t border-white/15 py-3">
+                      <dt className="text-on-dark/70">Recharge per added day</dt>
+                      <dd className="font-medium text-on-dark">$25–$35</dd>
                     </div>
-                    <div className="flex items-baseline justify-between gap-4 border-t border-border pt-4">
-                      <dt className="text-foreground">Over a 5-day week</dt>
-                      <dd className="font-heading text-2xl font-semibold text-primary">$100–$140</dd>
+                    <div className="flex items-baseline justify-between gap-4 border-t border-white/15 pt-4">
+                      <dt className="text-on-dark">Over a 5-day week</dt>
+                      <dd className="rate-price text-2xl text-lime">$100–$140</dd>
                     </div>
                   </dl>
                 </div>
@@ -416,8 +416,9 @@ export default function HomePage() {
               <p className="mt-8 leading-relaxed text-muted-foreground">
                 Delivered full, returned with at least 10% battery. Over a 5-day week your machine runs on about $100 to $140 of electricity, against $450 to $500 of diesel.
               </p>
-              <p className="mt-3 font-heading text-2xl font-semibold text-foreground">
-                That&apos;s roughly $310 to $400 back in your pocket, every week.
+              <p className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="rate-price text-5xl leading-none text-foreground lg:text-6xl">$310–$400</span>
+                <span className="text-lg text-foreground">back in your pocket, every week</span>
               </p>
             </div>
           </div>

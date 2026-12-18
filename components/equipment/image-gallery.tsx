@@ -39,7 +39,7 @@ export function ImageGallery({
   return (
     <div className="space-y-3">
       {/* Main image */}
-      <div className="relative flex aspect-[5/4] items-center justify-center bg-white/5 p-6">
+      <div className="relative flex aspect-[5/4] items-center justify-center border-2 border-ink bg-white">
         <Image
           src={active.src}
           alt={active.alt}

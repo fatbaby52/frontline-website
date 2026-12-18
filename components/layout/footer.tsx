@@ -10,30 +10,30 @@ const footerLinks = [
   {
     title: "Equipment",
     links: [
-      { name: "All Equipment", href: "/equipment" },
+      { name: "All equipment", href: "/equipment" },
       { name: "Elise 1200 (Cab)", href: "/equipment/elise-1200" },
       { name: "Elise 1200 CBL", href: "/equipment/elise-1200-cbl" },
-      { name: "JCB 19C-1E Excavator", href: "/equipment/jcb-19c-1e" },
+      { name: "JCB 19C-1E excavator", href: "/equipment/jcb-19c-1e" },
     ],
   },
   {
     title: "Locations",
     links: [
-      { name: "Salinas Rentals", href: "/salinas-rentals" },
-      { name: "Lodi Rentals", href: "/lodi-rentals" },
-      { name: "Skid Steer Rental Salinas", href: "/electric-skid-steer-salinas" },
-      { name: "Skid Steer Rental Lodi", href: "/electric-skid-steer-lodi" },
-      { name: "Zero Emission Equipment CA", href: "/zero-emission-equipment-california" },
-      { name: "Statewide Delivery", href: "/delivery" },
+      { name: "Salinas rentals", href: "/salinas-rentals" },
+      { name: "Lodi rentals", href: "/lodi-rentals" },
+      { name: "Skid steer rental, Salinas", href: "/electric-skid-steer-salinas" },
+      { name: "Skid steer rental, Lodi", href: "/electric-skid-steer-lodi" },
+      { name: "Zero-emission equipment", href: "/zero-emission-equipment-california" },
+      { name: "Statewide delivery", href: "/delivery" },
     ],
   },
   {
-    title: "For Contractors",
+    title: "For contractors",
     links: [
-      { name: "DVBE Equipment Rental", href: "/dvbe-equipment-rental" },
-      { name: "DVBE Participation Support", href: "/dvbe-participation" },
-      { name: "Utility & Public Works", href: "/utility-public-works" },
-      { name: "Contractor Info", href: "/for-contractors" },
+      { name: "DVBE equipment rental", href: "/dvbe-equipment-rental" },
+      { name: "DVBE participation support", href: "/dvbe-participation" },
+      { name: "Utility and public works", href: "/utility-public-works" },
+      { name: "Contractor info", href: "/for-contractors" },
     ],
   },
   {

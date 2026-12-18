@@ -2,27 +2,36 @@ import { cn } from "@/lib/utils";
 
 interface PricingDisplayProps {
   dailyRate: number;
+  weeklyRate?: string;
   className?: string;
-  size?: "sm" | "lg";
+  tone?: "light" | "dark";
 }
 
 export function PricingDisplay({
   dailyRate,
+  weeklyRate,
   className,
-  size = "sm",
+  tone = "light",
 }: PricingDisplayProps) {
+  const muted = tone === "dark" ? "text-white/60" : "text-muted-foreground";
+  const strong = tone === "dark" ? "text-lime" : "text-foreground";
+
+  if (!weeklyRate) {
+    return (
+      <p className={cn("flex items-baseline gap-2", className)}>
+        <span className={cn("rate-price text-4xl leading-none", strong)}>${dailyRate}</span>
+        <span className={cn("text-sm", muted)}>a day</span>
+      </p>
+    );
+  }
+
   return (
-    <div className={cn("flex items-baseline gap-1.5", className)}>
-      <span className="text-sm text-muted-foreground">From</span>
-      <span
-        className={cn(
-          "font-heading font-semibold text-primary",
-          size === "lg" ? "text-3xl lg:text-4xl" : "text-xl"
-        )}
-      >
-        ${dailyRate}
-      </span>
-      <span className="text-sm text-muted-foreground">/day</span>
+    <div className={className}>
+      <p className={cn("text-sm", muted)}>Week, limited time</p>
+      <p className="mt-1.5 flex flex-wrap items-baseline gap-x-3">
+        <span className={cn("rate-price text-5xl leading-none", strong)}>{weeklyRate}</span>
+        <span className={cn("text-base", muted)}>or ${dailyRate} a day</span>
+      </p>
     </div>
   );
 }
