@@ -20,15 +20,16 @@ import { SpecTable } from "@/components/equipment/spec-table";
 import { ImageGallery } from "@/components/equipment/image-gallery";
 import { CtaBand } from "@/components/sections/cta-band";
 import { getEquipmentBySlug } from "@/lib/data/equipment";
+import { equipmentJsonLd } from "@/lib/seo";
 
 const machine = getEquipmentBySlug("elise-1200-cbl")!;
 
 const applicationIcons = [Building2, Warehouse, GraduationCap, Hospital, Home];
 
 export const metadata: Metadata = {
-  title: "FirstGreen Elise 1200 CBL Electric Skid Steer Rental California",
+  title: "Elise 1200 CBL Remote-Control Skid Steer Rental",
   description:
-    "Rent the FirstGreen Elise 1200 CBL cabless electric skid steer. $450/day. Zero emissions, low noise. Free pickup Salinas or Lodi. DVBE certified.",
+    "Rent the FirstGreen Elise 1200 CBL, a cabless electric skid steer run by wireless remote. $450/day. Zero emissions, low noise. Free yard pickup in Salinas or Lodi. DVBE certified.",
   alternates: {
     canonical: "https://frontline.rentals/equipment/elise-1200-cbl",
   },
@@ -37,6 +38,10 @@ export const metadata: Metadata = {
 export default function Elise1200CBLPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(equipmentJsonLd(machine, "FirstGreen Elise 1200 CBL Remote-Controlled Electric Skid Steer")) }}
+      />
       {/* Hero */}
       <section className="bg-primary py-16 lg:py-24">
         <Container>
@@ -50,16 +55,8 @@ export default function Elise1200CBLPage() {
               </h1>
               <p className="mt-3 text-lg text-white/70">{machine.tagline}</p>
               <div className="mt-6">
-                <div className="flex items-center gap-3">
-                  <PricingDisplay
-                    dailyRate={machine.dailyRate}
-                    size="lg"
-                    className="[&_span]:text-white [&_span.text-muted-foreground]:text-white/60 [&_span.text-primary]:text-white"
-                  />
-                </div>
-                <p className="mt-2 text-sm text-white/50">
-                  {machine.weeklyRate}/week. Monthly rates available
-                </p>
+                <PricingDisplay dailyRate={machine.dailyRate} weeklyRate={machine.weeklyRate} tone="dark" />
+                <p className="mt-3 text-sm text-white/50">Monthly rates on request.</p>
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button
@@ -67,7 +64,7 @@ export default function Elise1200CBLPage() {
                   size="lg"
                   variant="lime"
                 >
-                  <Link href="/quote">Check Availability</Link>
+                  <Link href="/quote?equipment=elise-1200-cbl">Check availability</Link>
                 </Button>
                 <Button
                   asChild
@@ -75,7 +72,7 @@ export default function Elise1200CBLPage() {
                   size="lg"
                   className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
                 >
-                  <a href="tel:8312622847">Call (831) 262-2847</a>
+                  <a href="tel:+18312622847">Call (831) 262-2847</a>
                 </Button>
               </div>
             </div>
@@ -115,7 +112,7 @@ export default function Elise1200CBLPage() {
             Specifications
           </h2>
           <div className="mx-auto max-w-2xl">
-            <SpecTable specifications={machine.specifications} />
+            <SpecTable specifications={machine.specifications} sources={machine.specSources} />
           </div>
         </Container>
       </section>
@@ -139,7 +136,7 @@ export default function Elise1200CBLPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="font-semibold text-foreground">
-                    Product Brochure
+                    Product brochure
                   </p>
                   <p className="text-sm text-muted-foreground">
                     Full specification sheet
@@ -173,7 +170,7 @@ export default function Elise1200CBLPage() {
         </Container>
       </section>
 
-      {/* What's Included */}
+      {/* What's included */}
       <section className="py-16 lg:py-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-2">
@@ -192,7 +189,7 @@ export default function Elise1200CBLPage() {
             </div>
             <div>
               <h2 className="mb-6 font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-                Optional Add-ons
+                Optional add-ons
               </h2>
               <ul className="space-y-3">
                 {machine.optional.map((item) => (
@@ -207,7 +204,7 @@ export default function Elise1200CBLPage() {
         </Container>
       </section>
 
-      {/* Ideal Applications */}
+      {/* Ideal applications */}
       <section className="bg-bg-alt py-16 lg:py-24">
         <Container>
           <h2 className="mb-8 text-center font-heading text-2xl font-semibold text-foreground lg:text-3xl">
@@ -243,7 +240,7 @@ export default function Elise1200CBLPage() {
               <div>
                 <h3 className="font-semibold text-foreground">Pricing</h3>
                 <p className="text-sm text-muted-foreground">
-                  ${machine.dailyRate}/day. {machine.weeklyRate}/week. Monthly rates available.
+                  ${machine.dailyRate}/day. {machine.weeklyRate}/week for a limited time. Monthly rates available.
                   All rates include standard bucket or forks.
                 </p>
               </div>
@@ -259,8 +256,7 @@ export default function Elise1200CBLPage() {
                   Pickup and Delivery
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Free pickup from our Salinas or Lodi yards. Delivery available
-                  throughout California.
+                  Free yard pickup in Salinas or Lodi with proof of insurance. Delivery anywhere in California, quoted by distance.
                 </p>
               </div>
             </div>
@@ -269,10 +265,10 @@ export default function Elise1200CBLPage() {
       </section>
 
       <CtaBand
-        headline="Ready to Rent the Elise 1200 CBL?"
+        headline="Ready to rent the Elise 1200 CBL?"
         subhead="Check availability and get a quote."
-        ctaLabel="Check Availability"
-        ctaHref="/quote"
+        ctaLabel="Check availability"
+        ctaHref="/quote?equipment=elise-1200-cbl"
       />
     </>
   );

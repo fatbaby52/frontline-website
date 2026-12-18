@@ -9,8 +9,8 @@ import { Container } from "./container";
 
 const navigation = [
   { name: "Equipment", href: "/equipment" },
-  { name: "DVBE Info", href: "/dvbe-equipment-rental" },
-  { name: "DVBE Support", href: "/dvbe-participation" },
+  { name: "DVBE Rentals", href: "/dvbe-equipment-rental" },
+  { name: "DVBE Bid Support", href: "/dvbe-participation" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -35,8 +35,15 @@ export function Header() {
         setLocationsOpen(false);
       }
     };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLocationsOpen(false);
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   useEffect(() => {
@@ -105,13 +112,13 @@ export function Header() {
         <Container>
           <div className="flex h-8 items-center justify-between gap-6 text-xs font-semibold">
             <span className="truncate">
-              DVBE certified · CA #2048623
+              DVBE certified, CA #2048623
             </span>
             <span className="hidden truncate md:inline">
-              Zero-emission construction equipment · Salinas and Lodi, CA
+              Electric equipment rentals in Salinas and Lodi, CA
             </span>
             <a
-              href="tel:8312622847"
+              href="tel:+18312622847"
               className="flex items-center whitespace-nowrap transition-colors hover:text-primary"
             >
               Call (831) 262-2847
@@ -157,6 +164,9 @@ export function Header() {
             {/* Locations Dropdown */}
             <div ref={locationsRef} className="relative">
               <button
+                type="button"
+                aria-expanded={locationsOpen}
+                aria-haspopup="true"
                 onClick={() => setLocationsOpen(!locationsOpen)}
                 className={`flex items-center gap-1 py-1.5 text-sm font-medium transition-colors duration-200 ${
                   isLocationActive
@@ -208,7 +218,7 @@ export function Header() {
           {/* Desktop CTA */}
           <div className="hidden items-center gap-3 lg:flex">
             <a
-              href="tel:8312622847"
+              href="tel:+18312622847"
               className="hidden items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary xl:flex"
             >
               <Phone className="h-4 w-4" />
@@ -314,7 +324,7 @@ export function Header() {
             </nav>
             <div className="flex flex-col gap-3 pb-4">
               <a
-                href="tel:8312622847"
+                href="tel:+18312622847"
                 tabIndex={mobileMenuOpen ? 0 : -1}
                 className="flex items-center justify-center gap-2 rounded-[2px] border border-foreground/25 py-3 text-base font-medium text-foreground"
               >

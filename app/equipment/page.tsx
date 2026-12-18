@@ -6,9 +6,12 @@ import { Container } from "@/components/layout/container";
 import { equipment } from "@/lib/data/equipment";
 
 export const metadata: Metadata = {
-  title: "Zero Emission Construction Equipment Rentals | Frontline EV Rentals",
+  title: "Electric Skid Steer and Excavator Rentals",
   description:
     "Rent zero emission construction equipment in California. Electric skid steers and excavators. DVBE certified. Free pickup from Salinas or Lodi.",
+  alternates: {
+    canonical: "https://frontline.rentals/equipment",
+  },
 };
 
 export default function EquipmentPage() {

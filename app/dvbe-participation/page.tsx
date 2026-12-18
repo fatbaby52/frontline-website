@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "DVBE Participation Support in California | Frontline EV Rentals",
+  title: "DVBE Participation and Bid Support",
   description:
     "Frontline EV Rentals is a DVBE-certified business that supports California projects through electric equipment rentals, drone imaging, and practical project support services.",
   keywords: [
@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     canonical: "https://frontline.rentals/dvbe-participation",
   },
   openGraph: {
+    images: ["/images/og-frontline.jpg"],
     title: "DVBE Participation Support in California | Frontline EV Rentals",
     description:
       "DVBE-certified support for California public projects through equipment rentals, drone imaging, and project support services.",

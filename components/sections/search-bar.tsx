@@ -16,6 +16,7 @@ export function SearchBar({ onResponse }: SearchBarProps) {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [leadError, setLeadError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -70,10 +71,10 @@ export function SearchBar({ onResponse }: SearchBarProps) {
       });
 
       if (!response.ok) throw new Error("Failed to submit");
+      setLeadError(false);
       setFormSubmitted(true);
     } catch {
-      // Still show success to user - form data captured
-      setFormSubmitted(true);
+      setLeadError(true);
     }
   };
 
@@ -101,6 +102,7 @@ export function SearchBar({ onResponse }: SearchBarProps) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Ask about equipment, pricing, delivery..."
+                  aria-label="Ask a question about our equipment"
                   className="w-full border-0 bg-transparent px-4 py-3 text-base outline-none placeholder:text-muted-foreground/70"
                   disabled={isLoading || hasAsked}
                 />
@@ -108,6 +110,7 @@ export function SearchBar({ onResponse }: SearchBarProps) {
               {!hasAsked && (
                 <button
                   type="submit"
+                  aria-label="Ask"
                   disabled={!query.trim() || isLoading}
                   className="flex h-12 w-12 items-center justify-center rounded-[2px] bg-primary text-primary-foreground transition-colors hover:bg-primary-light disabled:opacity-40"
                 >
@@ -119,14 +122,6 @@ export function SearchBar({ onResponse }: SearchBarProps) {
                 </button>
               )}
             </form>
-
-            {/* Nudge Text */}
-            {!hasAsked && (
-              <div className="flex items-center gap-2 border-t border-border px-4 pb-1.5 pt-2.5 text-xs text-muted-foreground">
-                <Sparkles className="h-3.5 w-3.5 text-primary/60" />
-                <span>AI-powered answers about our equipment and services</span>
-              </div>
-            )}
 
             {/* Answer Display */}
             {hasAsked && (
@@ -151,6 +146,7 @@ export function SearchBar({ onResponse }: SearchBarProps) {
                             <input
                               type="text"
                               placeholder="Your name"
+                              aria-label="Your name"
                               value={formData.name}
                               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                               className="border border-border bg-paper px-4 py-2.5 text-sm outline-none focus:border-primary"
@@ -159,6 +155,7 @@ export function SearchBar({ onResponse }: SearchBarProps) {
                             <input
                               type="email"
                               placeholder="Email address"
+                              aria-label="Email address"
                               value={formData.email}
                               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                               className="border border-border bg-paper px-4 py-2.5 text-sm outline-none focus:border-primary"
@@ -167,6 +164,7 @@ export function SearchBar({ onResponse }: SearchBarProps) {
                             <input
                               type="tel"
                               placeholder="Phone (optional)"
+                              aria-label="Phone (optional)"
                               value={formData.phone}
                               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                               className="border border-border bg-paper px-4 py-2.5 text-sm outline-none focus:border-primary"
@@ -187,6 +185,11 @@ export function SearchBar({ onResponse }: SearchBarProps) {
                               Ask Another Question
                             </button>
                           </div>
+                        {leadError && (
+                            <p role="alert" className="text-sm text-destructive">
+                              That did not go through. Please call (831) 262-2847.
+                            </p>
+                          )}
                         </form>
                       </div>
                     )}
@@ -200,7 +203,7 @@ export function SearchBar({ onResponse }: SearchBarProps) {
                           </div>
                           <div>
                             <p className="font-semibold">Thanks! We'll be in touch soon.</p>
-                            <p className="text-sm text-muted-foreground">Usually within a few hours.</p>
+                            <p className="text-sm text-muted-foreground">Within 2 hours during business hours.</p>
                           </div>
                         </div>
                         <button

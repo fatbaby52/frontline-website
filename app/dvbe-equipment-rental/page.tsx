@@ -19,7 +19,7 @@ import { equipment } from "@/lib/data/equipment";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "DVBE Equipment Rental California | Certified Electric Equipment",
+  title: "DVBE Equipment Rental in California",
   description:
     "DVBE-certified electric equipment rental in California. Support your DVBE participation goals with zero emission skid steer rentals. CA Certification ID #2048623.",
   keywords: [
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     canonical: "https://frontline.rentals/dvbe-equipment-rental",
   },
   openGraph: {
+    images: ["/images/og-frontline.jpg"],
     title: "DVBE-Certified Electric Equipment Rental | California",
     description:
       "Support your DVBE participation goals. Zero emission electric skid steers from a certified DVBE business.",
@@ -368,7 +369,7 @@ export default function DVBEEquipmentRentalPage() {
                     {item.name}
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">{item.type}</p>
-                  <p className="mt-4 font-semibold text-foreground">{item.weeklyRate}/week</p>
+                  <p className="mt-4 font-semibold text-foreground">{item.weeklyRate}/week, limited time</p>
                   <p className="mt-4 text-2xl font-semibold text-primary">
                     ${item.dailyRate}
                     <span className="text-base font-normal text-muted-foreground">
@@ -376,7 +377,7 @@ export default function DVBEEquipmentRentalPage() {
                     </span>
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {item.unitsAvailable} units available
+                    {item.unitsAvailable} in fleet
                   </p>
                   <Button asChild className="mt-4 w-full">
                     <Link href={`/equipment/${item.slug}`}>View Details</Link>

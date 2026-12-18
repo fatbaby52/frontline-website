@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Space_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ChatWidget } from "@/components/chat/chat-widget";
 import "./globals.css";
 
-const inter = Inter({
+const archivo = Archivo({
   variable: "--font-body",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -26,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Frontline EV Rentals",
   },
   description:
-    "Rent electric skid steers and mini excavators in California. Zero emissions, whisper quiet. DVBE certified for government contractors. Free pickup Salinas & Lodi.",
+    "Rent electric skid steers and mini excavators in California. Zero emissions, low noise. DVBE certified for government contractors. Free pickup Salinas & Lodi.",
   keywords: [
     "electric skid steer rental",
     "electric mini excavator rental",
@@ -51,7 +45,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-image.jpg",
+        url: "/images/og-frontline.jpg",
         width: 1200,
         height: 630,
         alt: "Frontline EV Rentals - Electric Construction Equipment",
@@ -63,7 +57,7 @@ export const metadata: Metadata = {
     title: "Electric Construction Equipment Rental | Frontline EV Rentals",
     description:
       "Rent electric skid steers and mini excavators in California. Zero emissions, full power. DVBE certified.",
-    images: ["/images/og-image.jpg"],
+    images: ["/images/og-frontline.jpg"],
   },
   robots: {
     index: true,
@@ -101,7 +95,7 @@ export default function RootLayout({
         `}
       </Script>
       <body
-        className={`${inter.variable} ${spaceMono.variable} antialiased`}
+        className={`${archivo.variable} antialiased`}
       >
         <a
           href="#main-content"
@@ -130,6 +124,14 @@ export default function RootLayout({
           <input type="tel" name="phone" />
           <input type="text" name="question" />
           <input type="text" name="answer" />
+        </form>
+        <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+          <input type="hidden" name="form-name" value="contact" />
+          <input type="text" name="name" />
+          <input type="email" name="email" />
+          <input type="tel" name="phone" />
+          <input type="text" name="subject" />
+          <textarea name="message"></textarea>
         </form>
         <form name="quote-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
           <input type="hidden" name="form-name" value="quote-request" />

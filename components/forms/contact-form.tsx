@@ -53,13 +53,29 @@ export function ContactForm() {
     setSubmitError("");
 
     try {
-      const response = await fetch("/api/contact", {
+      // Netlify Forms keeps every message, like the quote form
+      const formDataToSend = new URLSearchParams();
+      formDataToSend.append("form-name", "contact");
+      formDataToSend.append("name", data.name);
+      formDataToSend.append("email", data.email);
+      formDataToSend.append("phone", data.phone || "");
+      formDataToSend.append("subject", data.subject);
+      formDataToSend.append("message", data.message);
+
+      const response = await fetch("/netlify-forms.html", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formDataToSend.toString(),
       });
 
       if (!response.ok) throw new Error("Failed to submit");
+
+      // Email copy, sent only when Resend is configured on the server
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      }).catch(() => {});
       setIsSubmitted(true);
     } catch {
       setSubmitError(
@@ -80,7 +96,7 @@ export function ContactForm() {
           Message Sent
         </h3>
         <p className="mt-2 text-sm text-muted-foreground">
-          We&apos;ll get back to you within 1 business day.
+          We&apos;ll get back to you within 2 hours during business hours (Monday to Friday, 9 to 5).
         </p>
       </div>
     );

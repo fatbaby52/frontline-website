@@ -24,8 +24,8 @@ const machine = getEquipmentBySlug("jcb-19c-1e")!;
 const applicationIcons = [Building2, Home, Hospital, Moon, Wind];
 
 export const metadata: Metadata = {
-  title: "JCB 19C-1E Electric Mini Excavator Rental California",
-  description: `Rent the JCB 19C-1E electric mini excavator in California. Zero emissions, 67% quieter than diesel. $${machine.dailyRate}/day or ${machine.weeklyRate}/week. DVBE certified. Free pickup Salinas & Lodi.`,
+  title: "JCB 19C-1E Electric Mini Excavator Rental",
+  description: `Rent the JCB 19C-1E electric mini excavator in California. Zero emissions, 10 dB quieter than the diesel version. $${machine.dailyRate}/day or ${machine.weeklyRate}/week. DVBE certified. Free pickup Salinas & Lodi.`,
   keywords: [
     "JCB 19C-1E rental",
     "electric mini excavator rental California",
@@ -48,7 +48,7 @@ const jsonLd = {
       "@id": "https://frontline.rentals/equipment/jcb-19c-1e#product",
       name: "JCB 19C-1E Electric Mini Excavator",
       description:
-        "Zero emission 2-ton class electric mini excavator for rent in California. Full-day battery runtime, 67% quieter than diesel. Free pickup from Salinas or Lodi, delivery statewide.",
+        "Zero emission 2-ton class electric mini excavator for rent in California. Up to 5 hours of continuous use, 10 dB quieter at the operator station than the diesel version. Free pickup from Salinas or Lodi, delivery statewide.",
       brand: { "@type": "Brand", name: "JCB" },
       image: "https://frontline.rentals/images/jcb-19c-1e.jpg",
       url: "https://frontline.rentals/equipment/jcb-19c-1e",
@@ -98,16 +98,8 @@ export default function Jcb19c1ePage() {
               </h1>
               <p className="mt-3 text-lg text-white/70">{machine.tagline}</p>
               <div className="mt-6">
-                <div className="flex items-center gap-3">
-                  <PricingDisplay
-                    dailyRate={machine.dailyRate}
-                    size="lg"
-                    className="[&_span]:text-white [&_span.text-muted-foreground]:text-white/60 [&_span.text-primary]:text-white"
-                  />
-                </div>
-                <p className="mt-2 text-sm text-white/50">
-                  {machine.weeklyRate}/week. Monthly rates available
-                </p>
+                <PricingDisplay dailyRate={machine.dailyRate} weeklyRate={machine.weeklyRate} tone="dark" />
+                <p className="mt-3 text-sm text-white/50">Monthly rates on request.</p>
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button
@@ -115,7 +107,7 @@ export default function Jcb19c1ePage() {
                   size="lg"
                   variant="lime"
                 >
-                  <Link href="/quote">Get a Quote for This Equipment</Link>
+                  <Link href="/quote?equipment=jcb-19c-1e">Check availability</Link>
                 </Button>
                 <Button
                   asChild
@@ -123,7 +115,7 @@ export default function Jcb19c1ePage() {
                   size="lg"
                   className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
                 >
-                  <a href="tel:8312622847">Call (831) 262-2847</a>
+                  <a href="tel:+18312622847">Call (831) 262-2847</a>
                 </Button>
               </div>
             </div>
@@ -140,7 +132,7 @@ export default function Jcb19c1ePage() {
       <section className="py-16 lg:py-24">
         <Container>
           <h2 className="mb-8 font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-            Key Highlights
+            Key highlights
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {machine.highlights.map((highlight) => (
@@ -163,16 +155,16 @@ export default function Jcb19c1ePage() {
             Specifications
           </h2>
           <div className="mx-auto max-w-2xl">
-            <SpecTable specifications={machine.specifications} />
+            <SpecTable specifications={machine.specifications} sources={machine.specSources} />
           </div>
         </Container>
       </section>
 
-      {/* Downloads & Resources */}
+      {/* Downloads and resources */}
       <section className="py-16 lg:py-24">
         <Container>
           <h2 className="mb-8 font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-            Downloads & Resources
+            Downloads and resources
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {machine.manufacturerUrl && (
@@ -187,7 +179,7 @@ export default function Jcb19c1ePage() {
                 </div>
                 <div className="min-w-0">
                   <p className="font-semibold text-foreground">
-                    Manufacturer Page
+                    Manufacturer page
                   </p>
                   <p className="text-sm text-muted-foreground">
                     JCB official specs
@@ -200,13 +192,13 @@ export default function Jcb19c1ePage() {
         </Container>
       </section>
 
-      {/* What's Included */}
+      {/* What's included */}
       <section className="py-16 lg:py-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
               <h2 className="mb-6 font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-                What&apos;s Included
+                What&apos;s included
               </h2>
               <ul className="space-y-3">
                 {machine.included.map((item) => (
@@ -219,7 +211,7 @@ export default function Jcb19c1ePage() {
             </div>
             <div>
               <h2 className="mb-6 font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-                Optional Add-ons
+                Optional add-ons
               </h2>
               <ul className="space-y-3">
                 {machine.optional.map((item) => (
@@ -234,11 +226,11 @@ export default function Jcb19c1ePage() {
         </Container>
       </section>
 
-      {/* Ideal Applications */}
+      {/* Ideal applications */}
       <section className="bg-bg-alt py-16 lg:py-24">
         <Container>
           <h2 className="mb-8 text-center font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-            Ideal Applications
+            Ideal applications
           </h2>
           <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {machine.idealFor.map((use, index) => {
@@ -264,13 +256,13 @@ export default function Jcb19c1ePage() {
         <Container>
           <div className="mx-auto max-w-2xl">
             <h2 className="mb-6 text-center font-heading text-2xl font-semibold text-foreground lg:text-3xl">
-              Rental Information
+              Rental information
             </h2>
             <div className="space-y-4 border border-border bg-card p-6 sm:p-8">
               <div>
                 <h3 className="font-semibold text-foreground">Pricing</h3>
                 <p className="text-sm text-muted-foreground">
-                  ${machine.dailyRate}/day or {machine.weeklyRate}/week. All rates include a standard
+                  ${machine.dailyRate}/day or {machine.weeklyRate}/week for a limited time. All rates include a standard
                   bucket.
                 </p>
               </div>
@@ -284,11 +276,10 @@ export default function Jcb19c1ePage() {
               </div>
               <div>
                 <h3 className="font-semibold text-foreground">
-                  Pickup & Delivery
+                  Pickup and delivery
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Free pickup from our Salinas or Lodi yards. Delivery available
-                  statewide at pass-through cost.
+                  Free yard pickup in Salinas or Lodi with proof of insurance. Delivery anywhere in California, quoted by distance.
                 </p>
               </div>
             </div>
@@ -297,10 +288,10 @@ export default function Jcb19c1ePage() {
       </section>
 
       <CtaBand
-        headline={`Ready to Rent the ${machine.name}?`}
-        subhead="Get a quote in minutes. Same-week availability."
-        ctaLabel="Request a Quote"
-        ctaHref="/quote"
+        headline={`Ready to rent the ${machine.name}?`}
+        subhead="Replies within 2 hours during business hours, Monday to Friday, 9 to 5."
+        ctaLabel="Request a quote"
+        ctaHref="/quote?equipment=jcb-19c-1e"
       />
     </>
   );

@@ -11,9 +11,12 @@ import {
 import { faqData } from "@/lib/data/faq";
 
 export const metadata: Metadata = {
-  title: "FAQ | Frontline EV Rentals",
+  title: "Electric Equipment Rental FAQ",
   description:
     "Frequently asked questions about zero emission construction equipment rentals, DVBE certification, pricing, delivery, and more.",
+  alternates: {
+    canonical: "https://frontline.rentals/faq",
+  },
 };
 
 const faqJsonLd = {

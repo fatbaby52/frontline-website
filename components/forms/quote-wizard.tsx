@@ -12,8 +12,8 @@ import { Textarea } from "@/components/ui/textarea";
 
 const quoteSchema = z.object({
   equipment: z.array(z.string()).min(1, "Select at least one option"),
-  projectType: z.string().min(1, "Select a project type"),
-  projectLocation: z.string().min(1, "Enter a project location"),
+  projectType: z.string().optional(),
+  projectLocation: z.string().optional(),
   zipCode: z.string().min(5, "Enter a valid zip code"),
   startDate: z.string().min(1, "Select a start date"),
   duration: z.string().min(1, "Select a duration"),
@@ -36,7 +36,7 @@ const equipmentOptions = [
     price: `${machine.weeklyRate}/week`,
   })),
   { value: "drone-lidar", label: "Drone LiDAR Services", price: "" },
-  { value: "not-sure", label: "Not sure - need guidance", price: "" },
+  { value: "not-sure", label: "Not sure, need guidance", price: "" },
 ];
 
 const projectTypes = [
@@ -102,6 +102,16 @@ export function QuoteWizard() {
 
   const selectedEquipment = watch("equipment") || [];
 
+  // Preselect a machine when arriving from a machine page (/quote?equipment=slug)
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("equipment");
+    if (!slug) return;
+    const value = slug === "elise-1200-cbl" ? "cbl-1200" : slug;
+    if (equipmentOptions.some((option) => option.value === value)) {
+      setValue("equipment", [value]);
+    }
+  }, [setValue]);
+
   // Focus error summary when submit error occurs
   useEffect(() => {
     if (submitError && errorSummaryRef.current) {
@@ -122,8 +132,6 @@ export function QuoteWizard() {
     if (currentStep === 0) fieldsToValidate = ["equipment"];
     if (currentStep === 1)
       fieldsToValidate = [
-        "projectType",
-        "projectLocation",
         "zipCode",
         "startDate",
         "duration",
@@ -144,8 +152,8 @@ export function QuoteWizard() {
       const formDataToSend = new URLSearchParams();
       formDataToSend.append("form-name", "quote-request");
       formDataToSend.append("equipment", data.equipment.join(", "));
-      formDataToSend.append("projectType", data.projectType);
-      formDataToSend.append("projectLocation", data.projectLocation);
+      formDataToSend.append("projectType", data.projectType || "");
+      formDataToSend.append("projectLocation", data.projectLocation || "");
       formDataToSend.append("zipCode", data.zipCode);
       formDataToSend.append("startDate", data.startDate);
       formDataToSend.append("duration", data.duration);
@@ -185,7 +193,7 @@ export function QuoteWizard() {
           Quote Request Submitted
         </h2>
         <p className="mt-3 text-muted-foreground">
-          We&apos;ll respond within 1 business day. If you need a faster
+          We&apos;ll respond within 2 hours during business hours (Monday to Friday, 9 to 5). If you need a faster
           response, call us directly.
         </p>
         <div className="mt-6 border border-border bg-muted/50 p-4">
@@ -243,7 +251,18 @@ export function QuoteWizard() {
         </ol>
       </nav>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+      <form
+        onSubmit={(event) => {
+          // Enter key or a stray submit before the last step moves forward instead of submitting
+          if (currentStep < 2) {
+            event.preventDefault();
+            void nextStep();
+            return;
+          }
+          void handleSubmit(onSubmit)(event);
+        }}
+        noValidate
+      >
         {/* Step 1: Equipment Selection */}
         {currentStep === 0 && (
           <fieldset>
@@ -312,7 +331,7 @@ export function QuoteWizard() {
             <div className="space-y-4">
               <div>
                 <label htmlFor={`${formId}-projectType`} className="mb-1.5 block text-sm font-medium text-foreground">
-                  Project Type <span className="text-destructive">*</span>
+                  Project Type
                 </label>
                 <select
                   id={`${formId}-projectType`}
@@ -338,7 +357,7 @@ export function QuoteWizard() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor={`${formId}-projectLocation`} className="mb-1.5 block text-sm font-medium text-foreground">
-                    Project Location <span className="text-destructive">*</span>
+                    Project Location
                   </label>
                   <Input
                     id={`${formId}-projectLocation`}
@@ -599,12 +618,12 @@ export function QuoteWizard() {
           )}
 
           {currentStep < 2 ? (
-            <Button type="button" onClick={nextStep}>
+            <Button key="next" type="button" onClick={nextStep}>
               Next
               <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
             </Button>
           ) : (
-            <Button type="submit" disabled={isSubmitting}>
+            <Button key="submit" type="submit" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />

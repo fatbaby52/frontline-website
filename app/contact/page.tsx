@@ -5,9 +5,12 @@ import { Container } from "@/components/layout/container";
 import { ContactForm } from "@/components/forms/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Frontline EV Rentals",
+  title: "Contact Us in Salinas and Lodi",
   description:
     "Contact Frontline EV Rentals for zero emission construction equipment rentals, DVBE documentation, or project support. (831) 262-2847.",
+  alternates: {
+    canonical: "https://frontline.rentals/contact",
+  },
 };
 
 export default function ContactPage() {
@@ -42,7 +45,7 @@ export default function ContactPage() {
                     <div>
                       <p className="font-medium text-foreground">Phone</p>
                       <a
-                        href="tel:8312622847"
+                        href="tel:+18312622847"
                         className="text-sm text-muted-foreground hover:text-primary"
                       >
                         (831) 262-2847
@@ -70,7 +73,7 @@ export default function ContactPage() {
                         Business Hours
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        Monday - Friday, 7am - 5pm
+                        Monday to Friday, 9 to 5
                       </p>
                     </div>
                   </div>
@@ -82,7 +85,7 @@ export default function ContactPage() {
                         Equipment Yards
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        Salinas, CA (Central Coast)
+                        Salinas, CA (Central Coast). Address sent with your confirmed reservation.
                       </p>
                       <p className="text-sm text-muted-foreground">
                         Lodi, CA (Central Valley)
@@ -96,8 +99,7 @@ export default function ContactPage() {
                     Service Area
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    We serve all of California. Free pickup from Salinas or
-                    Lodi. Delivery available statewide at pass-through cost.
+                    We serve all of California. Free yard pickup in Salinas or Lodi with proof of insurance; the address is sent with your confirmed reservation. Delivery is quoted by distance.
                   </p>
                 </div>
               </div>

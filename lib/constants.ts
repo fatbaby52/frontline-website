@@ -2,8 +2,8 @@
 export const COMPANY = {
   name: "Frontline EV Rentals",
   phone: "(831) 262-2847",
-  phoneHref: "tel:8312622847",
-  smsHref: "sms:8312622847",
+  phoneHref: "tel:+18312622847",
+  smsHref: "sms:+18312622847",
   email: "alex@frontline.rentals",
   emailHref: "mailto:alex@frontline.rentals",
   certificationId: "#2048623",

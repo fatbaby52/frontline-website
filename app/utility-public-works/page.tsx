@@ -20,20 +20,20 @@ import { equipment } from "@/lib/data/equipment";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Electric Equipment for Utility and Public Works | Zero Emission Rentals",
+  title: "Utility and Public Works Equipment Rental",
   description:
     "Electric equipment rentals for utility, public works, and compliance-driven jobs in California. Zero emission skid steers for PG&E, municipal, and urban work.",
   keywords: [
     "zero emission equipment rental California",
     "utility equipment rental electric",
     "public works electric equipment rental",
-    "PG&E compliant equipment rental",
     "quiet equipment rental urban jobsites",
   ],
   alternates: {
     canonical: "https://frontline.rentals/utility-public-works",
   },
   openGraph: {
+    images: ["/images/og-frontline.jpg"],
     title: "Electric Equipment for Utility and Public Works | Frontline EV Rentals",
     description:
       "Zero emission electric skid steers for PG&E, municipal, and compliance-driven work in California.",
@@ -313,7 +313,7 @@ export default function UtilityPublicWorksPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-4 font-semibold text-foreground">{item.weeklyRate}/week</p>
+                  <p className="mt-4 font-semibold text-foreground">{item.weeklyRate}/week, limited time</p>
                   <p className="mt-4 text-2xl font-semibold text-primary">
                     ${item.dailyRate}
                     <span className="text-base font-normal text-muted-foreground">
@@ -364,7 +364,7 @@ export default function UtilityPublicWorksPage() {
                   </h3>
                 </div>
                 <p className="text-muted-foreground">
-                  Equipment available from our yards in Salinas and Lodi. Free pickup or delivery throughout California.
+                  Equipment available from our yards in Salinas and Lodi. Free yard pickup with proof of insurance, or delivery anywhere in California for a quoted fee.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {["Salinas", "Lodi", "Bay Area", "Sacramento", "Central Valley"].map(

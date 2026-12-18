@@ -14,6 +14,7 @@ export interface Equipment {
   manufacturerUrl?: string;
   highlights: string[];
   specifications: Record<string, string>;
+  specSources?: { label: string; url: string }[];
   included: string[];
   optional: string[];
   idealFor: string[];
@@ -47,12 +48,18 @@ export const equipment: Equipment[] = [
       "Compact footprint for tight spaces",
     ],
     specifications: {
-      "Rated Capacity": "1,200 kg",
-      "Power Source": "Electric / Battery",
+      "Rated capacity": "2,646 lb (1,200 kg)",
+      "Operating weight": "8,378 lb (3,800 kg)",
+      "Width": "71.3 in (181 cm)",
+      "Hydraulic flow": "17.2 gpm at 2,611 psi (65 l/min, 180 bar)",
       "Cab": "Enclosed with HVAC",
       "Runtime": "Full work day typical",
       "Charging": "Standard 120V overnight",
     },
+    specSources: [
+      { label: "FirstGreen Elise", url: "https://first.green/en/elise" },
+      { label: "FirstGreen Elise 1200 brochure", url: "https://pdf.directindustry.com/pdf/first-green-industries/elise-1200/4571518-1091062.html" },
+    ],
     included: [
       "Delivered fully charged",
       "One heavy-duty outdoor-rated extension cord",
@@ -61,7 +68,7 @@ export const equipment: Equipment[] = [
       "Standard bucket OR forks",
       "Operator orientation",
       "Equipment manual and safety docs",
-      "Free yard pickup (Salinas or Lodi)",
+      "Free yard pickup in Salinas or Lodi (proof of insurance required)",
     ],
     optional: [
       "Delivery (quoted based on distance)",
@@ -79,9 +86,9 @@ export const equipment: Equipment[] = [
   {
     slug: "elise-1200-cbl",
     name: "FirstGreen Elise 1200 CBL",
-    type: "Electric Skid Steer, Cabless",
-    tagline: "Open operator station for maximum visibility",
-    bestFor: "Best for operators who need visibility and maneuverability on tight-access work",
+    type: "Remote-Controlled Electric Skid Steer",
+    tagline: "Cabless and run by wireless remote, so the operator stands clear of the work",
+    bestFor: "Best for tight-access, hazardous, or confined work where the operator can stand clear and watch the bucket",
     dailyRate: 450,
     weeklyRate: "$1,200",
     monthlyRate: "Contact for rates",
@@ -94,19 +101,24 @@ export const equipment: Equipment[] = [
     brochureUrl: "https://drive.google.com/uc?export=download&id=1_l0UDJuf2tPMXgyqjfRY3jIPTsMRVuFo",
     manufacturerUrl: "https://first.green/en/cbl",
     highlights: [
-      "Open operator station, excellent visibility",
+      "Wireless remote control, no cab",
       "1,200 kg rated operating capacity",
       "Full-day battery runtime",
       "Zero emissions, low noise",
       "Lower rental cost option",
     ],
     specifications: {
-      "Rated Capacity": "1,200 kg",
-      "Power Source": "Electric / Battery",
-      "Cab": "Open (cabless)",
+      "Rated capacity": "2,646 lb (1,200 kg)",
+      "Operating weight": "7,826 lb (3,550 kg)",
+      "Width": "71.3 in (181 cm)",
+      "Operation": "Wireless remote (cabless), range up to 164 ft (50 m)",
       "Runtime": "Full work day typical",
       "Charging": "Standard 120V overnight",
     },
+    specSources: [
+      { label: "FirstGreen Elise CBL", url: "https://first.green/en/cbl" },
+      { label: "Equipment World on the Elise CBL remote", url: "https://www.equipmentworld.com/construction-equipment/compact-equipment/skid-steer-loaders/article/15662850/worlds-first-cabless-remotely-operated-electric-skid-steer-the-elise-cbl" },
+    ],
     included: [
       "Delivered fully charged",
       "One heavy-duty outdoor-rated extension cord",
@@ -115,7 +127,7 @@ export const equipment: Equipment[] = [
       "Standard bucket OR forks",
       "Operator orientation",
       "Equipment manual and safety docs",
-      "Free yard pickup (Salinas or Lodi)",
+      "Free yard pickup in Salinas or Lodi (proof of insurance required)",
     ],
     optional: [
       "Delivery (quoted based on distance)",
@@ -139,7 +151,7 @@ export const equipment: Equipment[] = [
     dailyRate: 450,
     weeklyRate: "$1,200",
     monthlyRate: "Contact for rates",
-    unitsAvailable: 3,
+    unitsAvailable: 10,
     image: "/images/jcb-19c-1e.jpg",
     galleryImages: [
       { src: "/images/jcb-19c-1e.jpg", alt: "JCB 19C-1E electric mini excavator available for rent in California" },
@@ -148,17 +160,25 @@ export const equipment: Equipment[] = [
     highlights: [
       "Zero tailpipe emissions",
       "2-ton class mini excavator",
-      "Full-day battery runtime",
-      "67% quieter than diesel equivalent",
+      "Up to 5 hours of continuous digging, about a day of typical work",
+      "10 dB quieter at the operator station than the diesel version (JCB)",
       "No diesel, no fumes",
     ],
     specifications: {
-      "Operating Weight": "1,902 kg",
-      "Max Dig Depth": "2.1 m",
-      "Power Source": "Electric / Lithium-ion Battery",
-      "Runtime": "Up to 5 hours continuous use",
-      "Charging": "110V, 230V, or 415V options",
+      "Operating weight": "4,105 lb (1,862 kg)",
+      "Width": "38.6 in tracks retracted, 52.4 in extended (980 to 1,330 mm)",
+      "Height": "7 ft 8 in over canopy (2,345 mm)",
+      "Transport length": "12 ft 6 in (3,815 mm)",
+      "Max dig depth": "7 ft 11 in (2,421 mm)",
+      "Auxiliary hydraulics": "About 8.5 gpm at 2,900 psi (32 l/min, 200 bar)",
+      "Power source": "48 V lithium-ion battery",
+      "Runtime": "Up to 5 hours continuous use (about a full day of typical work)",
+      "Charging": "Onboard charger: about 12 hours on 110V, about 8 hours on 220V",
     },
+    specSources: [
+      { label: "JCB 19C-1E", url: "https://www.jcb.com/en-us/products/mini-excavators/19c-1e" },
+      { label: "JCB 19C-1E quick start guide", url: "https://jcb.com/dfsmedia/261086efe15a46f5afb95d093ef038ea/39784-source" },
+    ],
     included: [
       "Delivered fully charged",
       "Charging cable",
@@ -166,7 +186,7 @@ export const equipment: Equipment[] = [
       "Standard bucket",
       "Operator orientation",
       "Equipment manual and safety docs",
-      "Free yard pickup (Salinas or Lodi)",
+      "Free yard pickup in Salinas or Lodi (proof of insurance required)",
     ],
     optional: [
       "Delivery (quoted based on distance)",

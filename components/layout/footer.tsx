@@ -10,29 +10,30 @@ const footerLinks = [
   {
     title: "Equipment",
     links: [
-      { name: "All Equipment", href: "/equipment" },
+      { name: "All equipment", href: "/equipment" },
       { name: "Elise 1200 (Cab)", href: "/equipment/elise-1200" },
       { name: "Elise 1200 CBL", href: "/equipment/elise-1200-cbl" },
+      { name: "JCB 19C-1E excavator", href: "/equipment/jcb-19c-1e" },
     ],
   },
   {
     title: "Locations",
     links: [
-      { name: "Salinas Rentals", href: "/salinas-rentals" },
-      { name: "Lodi Rentals", href: "/lodi-rentals" },
-      { name: "Skid Steer Rental Salinas", href: "/electric-skid-steer-salinas" },
-      { name: "Skid Steer Rental Lodi", href: "/electric-skid-steer-lodi" },
-      { name: "Zero Emission Equipment CA", href: "/zero-emission-equipment-california" },
-      { name: "Statewide Delivery", href: "/delivery" },
+      { name: "Salinas rentals", href: "/salinas-rentals" },
+      { name: "Lodi rentals", href: "/lodi-rentals" },
+      { name: "Skid steer rental, Salinas", href: "/electric-skid-steer-salinas" },
+      { name: "Skid steer rental, Lodi", href: "/electric-skid-steer-lodi" },
+      { name: "Zero-emission equipment", href: "/zero-emission-equipment-california" },
+      { name: "Statewide delivery", href: "/delivery" },
     ],
   },
   {
-    title: "For Contractors",
+    title: "For contractors",
     links: [
-      { name: "DVBE Equipment Rental", href: "/dvbe-equipment-rental" },
-      { name: "DVBE Participation Support", href: "/dvbe-participation" },
-      { name: "Utility & Public Works", href: "/utility-public-works" },
-      { name: "Contractor Info", href: "/for-contractors" },
+      { name: "DVBE equipment rental", href: "/dvbe-equipment-rental" },
+      { name: "DVBE participation support", href: "/dvbe-participation" },
+      { name: "Utility and public works", href: "/utility-public-works" },
+      { name: "Contractor info", href: "/for-contractors" },
     ],
   },
   {
@@ -53,13 +54,18 @@ export function Footer() {
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
             {/* Company info */}
             <div className="lg:col-span-2">
-              <Image
-                src="/images/logo.png"
-                alt="Frontline EV Rentals"
-                width={180}
-                height={60}
-                className="h-12 w-auto brightness-0 invert"
-              />
+              <Link href="/" className="inline-flex items-center gap-3" aria-label="Frontline EV Rentals home">
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white" aria-hidden="true">
+                  <Image
+                    src="/images/logo.png"
+                    alt=""
+                    width={116}
+                    height={116}
+                    className="absolute -left-[34px] -top-[19px] h-[116px] w-[116px] max-w-none"
+                  />
+                </span>
+                <span className="text-lg font-extrabold tracking-tight text-on-dark">Frontline EV Rentals</span>
+              </Link>
               <p className="mt-4 max-w-sm text-on-dark/70">
                 Electric construction equipment rentals for California contractors.
                 DVBE certified.
@@ -110,10 +116,10 @@ export function Footer() {
           <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-on-dark/10 pt-8 sm:flex-row">
             <div className="flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-2 text-sm font-medium text-on-dark before:h-1.5 before:w-1.5 before:rounded-full before:bg-lime">
-                DVBE Certified
+                DVBE certified
               </span>
               <span className="text-xs text-on-dark/60">
-                CA #{COMPANY.certificationId} • CAGE {COMPANY.cageCode}
+                CA {COMPANY.certificationId} • CAGE {COMPANY.cageCode}
               </span>
               <a
                 href="https://www.veteranownedbusiness.com"
