@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Hero } from "@/components/sections/hero";
 import { SearchBar } from "@/components/sections/search-bar";
+import { RateBoard } from "@/components/sections/rate-board";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { equipment } from "@/lib/data/equipment";
@@ -258,40 +259,16 @@ export default function HomePage() {
       <Hero
         headline="Electric skid steers and excavators. Ready now."
         subhead="Zero-emission rentals across California, from $450 a day or $1,200 a week. Fully charged. No diesel, no fumes, low noise."
-        primaryCta={{ label: "Check Availability", href: "/quote" }}
-        badges={["Ready Now", "DVBE Certified"]}
+        primaryCta={{ label: "Check availability", href: "/quote" }}
         serviceArea="Serving Salinas, Monterey County, Lodi, and surrounding California markets."
         backgroundImage="/images/PXL_20260403_233921526.MP.jpg"
         microcopy={`Available now. Call ${COMPANY.phone} or message us to check current fleet availability.`}
       />
 
+      <RateBoard />
+
       {/* AI Search Assistant */}
       <SearchBar />
-
-      {/* Ready Now + DVBE authority line */}
-      <section className="pb-14">
-        <Container>
-          <div>
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-              <div>
-                <p className="font-heading text-xl font-semibold text-foreground">
-                  Charged, Tested, and Ready to Work
-                </p>
-                <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-                  Our electric skid steers are in fleet, ready now, and available for pickup or delivery from Salinas and Lodi.
-                </p>
-              </div>
-              <Button asChild variant="outline" className="shrink-0">
-                <Link href="/quote">Check Availability</Link>
-              </Button>
-            </div>
-            <p className="mt-6 flex items-start gap-2.5 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              Frontline works with contractors and project teams as a DVBE-certified partner, providing electric equipment and other real project services for California public work.
-            </p>
-          </div>
-        </Container>
-      </section>
 
       {/* Available Equipment */}
       <section className="py-20 lg:py-24">
@@ -316,10 +293,10 @@ export default function HomePage() {
                         className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     )}
-                    <div className="absolute inset-x-0 top-0 flex justify-between border-b-2 border-ink bg-ink px-4 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-on-dark">
+                    <div className="absolute inset-x-0 top-0 flex justify-between border-b-2 border-ink bg-ink px-4 py-2.5 text-sm font-semibold text-on-dark">
                       <span className="flex items-center gap-2">
                         <span className="h-1.5 w-1.5 bg-lime" aria-hidden="true" />
-                        Ready Now
+                        Ready now
                       </span>
                       <span className="text-on-dark/80">
                         {item.unitsAvailable} in fleet
@@ -327,7 +304,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col p-5 lg:p-6">
-                    <p className="text-xs font-bold uppercase tracking-[0.1em] text-lime-dark">{item.type}</p>
+                    <p className="text-sm font-semibold text-lime-dark">{item.type}</p>
                     <h3 className="mt-2 font-heading text-2xl font-bold text-foreground">
                       {item.name}
                     </h3>
@@ -338,8 +315,8 @@ export default function HomePage() {
                       {item.bestFor}
                     </p>
                     <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border pt-5">
-                      <span className="text-xs text-muted-foreground">For a limited time:</span>
-                      <span className="font-heading text-3xl font-semibold leading-none text-foreground">{item.weeklyRate}</span>
+                      <span className="text-sm text-muted-foreground">For a limited time</span>
+                      <span className="rate-price text-3xl leading-none text-foreground">{item.weeklyRate}</span>
                       <span className="text-sm text-muted-foreground">/week</span>
                     </div>
                     <p className="mt-2 text-sm text-muted-foreground">
@@ -700,18 +677,15 @@ export default function HomePage() {
             <h2 className={`mt-3 max-w-2xl ${h2Class}`}>
               Why Frontline Instead of a Generic Rental Yard?
             </h2>
-            <ol className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {whyFrontline.map((item, index) => (
-                <li key={item} className="border-t border-foreground/15 pt-5">
-                  <span className="font-heading text-sm font-medium text-primary">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p className="mt-2 font-heading text-xl font-medium leading-snug text-foreground">
+            <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {whyFrontline.map((item) => (
+                <li key={item} className="border-t-2 border-lime pt-5">
+                  <p className="font-heading text-xl font-medium leading-snug text-foreground">
                     {item}
                   </p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </Container>
       </section>

@@ -112,10 +112,10 @@ export function Header() {
         <Container>
           <div className="flex h-8 items-center justify-between gap-6 text-xs font-semibold">
             <span className="truncate">
-              DVBE certified · CA #2048623
+              DVBE certified, CA #2048623
             </span>
             <span className="hidden truncate md:inline">
-              Zero-emission construction equipment · Salinas and Lodi, CA
+              Electric equipment rentals in Salinas and Lodi, CA
             </span>
             <a
               href="tel:+18312622847"

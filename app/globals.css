@@ -134,24 +134,43 @@
   }
   body {
     --font-heading: var(--font-body);
+    --font-mono: var(--font-body);
     @apply bg-background text-foreground font-sans antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     font-weight: 700;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
     line-height: 1.12;
     text-wrap: balance;
   }
 }
 
-/* Small label above headings */
+/* Headlines run wide, like the decals on the machines */
+h1, h2 {
+  font-stretch: 118%;
+}
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Small label above a heading, in sentence case */
 .eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lime-dark);
+}
+
+/* Rate board */
+.rate-heading { font-stretch: 125%; letter-spacing: -0.01em; }
+.rate-machine { font-stretch: 110%; }
+.rate-price {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* Reduced motion */
@@ -192,9 +211,11 @@
 
 /* Bold editorial hero, framed like the printed fleet sheet. */
 .hero-heading {
-  font-size: clamp(2.625rem, 5.1vw, 4.75rem);
-  line-height: 1.03;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .hero-highlight {

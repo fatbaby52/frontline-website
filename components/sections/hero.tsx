@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { COMPANY } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -25,7 +24,7 @@ const secondaryCtaClass =
 
 function Badges({ badges, className }: { badges: string[]; className?: string }) {
   return (
-    <ul className={cn("flex flex-wrap gap-x-6 gap-y-2 text-xs font-bold uppercase tracking-[0.1em] text-foreground", className)}>
+    <ul className={cn("flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-foreground", className)}>
       {badges.map((badge) => (
         <li key={badge} className="flex items-center gap-2">
           <span className="h-2 w-2 bg-lime-dark" aria-hidden="true" />
@@ -64,13 +63,10 @@ export function Hero({
         <Container className="flex flex-1 flex-col">
           <div className="grid grid-cols-1 items-center gap-9 py-10 sm:py-12 lg:grid-cols-[1.16fr_1fr] lg:gap-12 lg:py-16">
             <div className="flex flex-col justify-center">
-              <p className="mb-6 border-l-4 border-lime pl-3 text-xs font-bold uppercase leading-relaxed tracking-[0.1em]">
-                Electric construction equipment · DVBE certified, CA #2048623
-              </p>
 
               <h1 className="hero-heading font-heading font-extrabold text-foreground">
                 {lead && <>{lead} </>}
-                <span className={lead ? "hero-highlight" : undefined}>{closer}</span>
+                {closer}
               </h1>
 
               <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-muted-foreground">
@@ -81,12 +77,11 @@ export function Hero({
                 {primaryCta && (
                   <Link href={primaryCta.href} className={cn(primaryCtaClass, "hero-cta h-14 px-8")}>
                     {primaryCta.label}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
+                                      </Link>
                 )}
                 <a href={COMPANY.phoneHref} className="group flex flex-col">
-                  <span className="text-xs text-muted-foreground">
-                    Or call the yard
+                  <span className="text-sm text-muted-foreground">
+                    Or call or text
                   </span>
                   <span className="font-heading text-xl font-semibold text-foreground transition-colors group-hover:text-primary">
                     {COMPANY.phone}
@@ -96,7 +91,7 @@ export function Hero({
             </div>
 
             <div className="border-2 border-ink bg-concrete-2">
-              <div className="flex items-center justify-between gap-3 bg-ink px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-on-dark">
+              <div className="flex items-center justify-between gap-3 bg-ink px-4 py-3 text-sm font-semibold text-on-dark">
                 <span>FirstGreen Elise 1200 CBL</span>
                 <span className="h-2.5 w-2.5 shrink-0 bg-lime" aria-hidden="true" />
               </div>
@@ -111,7 +106,7 @@ export function Hero({
                   quality={85}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t-2 border-ink bg-lime px-4 py-3 text-xs font-bold uppercase tracking-[0.1em]">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t-2 border-ink bg-lime px-4 py-3 text-sm font-semibold">
                 <span>DVBE certified</span>
                 <span>CA #2048623</span>
               </div>
@@ -154,8 +149,7 @@ export function Hero({
               {primaryCta && (
                 <Link href={primaryCta.href} className={primaryCtaClass}>
                   {primaryCta.label}
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
+                                  </Link>
               )}
               {secondaryCta && (
                 <Link href={secondaryCta.href} className={secondaryCtaClass}>

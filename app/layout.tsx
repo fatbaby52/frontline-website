@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Space_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ChatWidget } from "@/components/chat/chat-widget";
 import "./globals.css";
 
-const inter = Inter({
+const archivo = Archivo({
   variable: "--font-body",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -101,7 +95,7 @@ export default function RootLayout({
         `}
       </Script>
       <body
-        className={`${inter.variable} ${spaceMono.variable} antialiased`}
+        className={`${archivo.variable} antialiased`}
       >
         <a
           href="#main-content"

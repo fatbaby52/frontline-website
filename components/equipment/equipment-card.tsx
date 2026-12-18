@@ -15,7 +15,7 @@ export function EquipmentCard({ equipment, priority = false }: EquipmentCardProp
       className="fleet-sheet group relative block overflow-hidden bg-paper"
     >
       {/* Type badge */}
-      <div className="border-b-2 border-ink bg-ink px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-on-dark">
+      <div className="border-b-2 border-ink bg-ink px-4 py-2.5 text-sm font-semibold text-on-dark">
         Electric
       </div>
 
@@ -39,7 +39,7 @@ export function EquipmentCard({ equipment, priority = false }: EquipmentCardProp
       </div>
 
       <div className="p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.1em] text-lime-dark">{equipment.type}</p>
+        <p className="text-sm font-semibold text-lime-dark">{equipment.type}</p>
         <h3 className="mt-1.5 font-heading text-2xl font-bold text-foreground transition-colors duration-200 group-hover:text-primary">
           {equipment.name}
         </h3>
